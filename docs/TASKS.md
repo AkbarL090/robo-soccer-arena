@@ -185,8 +185,8 @@ Keterangan: `[ ]` belum selesai, `[x]` selesai dan sudah diperiksa. Setiap miles
 - [ ] P-07 Uji layar penuh dan kontrol baru di ponsel nyata
 - [x] P-08 README Inggris dan Indonesia dengan animasi laga, tangkapan layar, cara main, isi folder, dan penjelasan teknis
 - [ ] P-09 Uji otomatis di dalam repo, dijalankan GitHub Actions
-- [ ] P-10 Lisensi, dan pilihan apakah klip suara ikut diunggah
-- [ ] P-11 Unggah ke GitHub setelah disetujui pengguna
+- [ ] P-10 Memilih lisensi kode. Klip suara ikut diunggah, hanya untuk pemakaian nonkomersial
+- [x] P-11 Diunggah ke github.com/AkbarL090/robo-soccer-arena
 
 ## Catatan keputusan
 
