@@ -39,9 +39,6 @@ export function useMouseLook(surface) {
       dragging = false
       if (event.pointerType === 'mouse' && BUTTONS[event.button]) game.input.release(BUTTONS[event.button])
     }
-    const handleWheel = (event) => {
-      if (isPlaying()) game.cycleWeapon(Math.sign(event.deltaY))
-    }
     const handleMenu = (event) => event.preventDefault()
     const handleLockChange = () => {
       const locked = document.pointerLockElement === element
@@ -55,7 +52,6 @@ export function useMouseLook(surface) {
     })
 
     element.addEventListener('pointerdown', handleDown)
-    element.addEventListener('wheel', handleWheel, { passive: true })
     element.addEventListener('contextmenu', handleMenu)
     window.addEventListener('pointermove', handleMove)
     window.addEventListener('pointerup', handleUp)
@@ -63,7 +59,6 @@ export function useMouseLook(surface) {
     return () => {
       release()
       element.removeEventListener('pointerdown', handleDown)
-      element.removeEventListener('wheel', handleWheel)
       element.removeEventListener('contextmenu', handleMenu)
       window.removeEventListener('pointermove', handleMove)
       window.removeEventListener('pointerup', handleUp)

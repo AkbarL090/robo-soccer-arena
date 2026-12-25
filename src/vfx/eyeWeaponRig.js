@@ -25,7 +25,7 @@ export class EyeWeaponRig {
     const robot = sim?.controlled
     this.group.visible = Boolean(isFirstPerson && sim.hasWeapons && robot)
     if (!this.group.visible) return
-    this.model.show(robot.weapon)
+    this.model.show(robot.weapon, robot.finish)
     const { interval } = WEAPONS[robot.weapon]
     const fired = robot.aimTime > 0 && robot.fireIn > interval * 0.6
     this.kickback = lerp(this.kickback, fired ? 1 : 0, clamp(viewDelta * 22, 0, 1))

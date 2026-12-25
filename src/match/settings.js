@@ -4,13 +4,14 @@ import { CAMERA_MODES } from '../config/camera'
 import { QUALITY_OPTIONS } from '../config/quality'
 import { COMMENTARY_MODES, SOUND_LEVELS } from '../config/audio'
 import { MUSIC_LEVELS, MUSIC_STYLES } from '../config/music'
-import { GAME_MODES, TEAM_SIZES } from '../config/weapons'
+import { DEFAULT_WEAPON, GAME_MODES, TEAM_SIZES, WEAPONS } from '../config/weapons'
 
 export const SWITCH_MODES = { manual: { label: 'Manual' }, otomatis: { label: 'Otomatis saat bertahan' } }
 
 const KEY = 'robo-soccer-arena'
 const OPTIONS = {
   mode: GAME_MODES,
+  weapon: WEAPONS,
   teamSize: TEAM_SIZES,
   arena: ARENAS,
   difficulty: DIFFICULTIES,
@@ -24,6 +25,7 @@ const OPTIONS = {
 }
 const DEFAULTS = {
   mode: 'senjata',
+  weapon: DEFAULT_WEAPON,
   teamSize: '3',
   arena: DEFAULT_ARENA,
   difficulty: DEFAULT_DIFFICULTY,

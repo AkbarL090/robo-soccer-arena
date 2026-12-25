@@ -69,6 +69,7 @@ export const MENU_CAMERA = {
     // `beside`: subjeknya digeser ke tengah ruang kosong di kiri panel.
     koleksi: { position: [-0.95, 1.2, 5.9], target: [-0.95, 0.82, 0.75], fov: 31, beside: true },
     'koleksi-bola': { position: [0, 0.6, 3.7], target: [0, 0.3, 1.5], fov: 34, beside: true },
+    senjata: { position: [0, 1.2, 8.4], target: [0, 1.04, 4.6], fov: 27, beside: true },
     'gacha-siap': { position: [-5, 1.75, 6.4], target: [-0.35, 0.72, 2.7], fov: 40, beside: true },
     'gacha-tendang': { position: [-3.4, 1.5, 7], target: [0.1, 0.62, 2.7], fov: 36 },
     'gacha-hasil': { position: [0.3, 1.25, 6.9], target: [1.15, 0.9, 2.7], fov: 31, beside: true },

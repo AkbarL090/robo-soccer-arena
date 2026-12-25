@@ -10,7 +10,6 @@ const MOVE_KEYS = {
 }
 const ACTION_KEYS = { Space: 'kick', KeyE: 'pass', KeyQ: 'switch', KeyF: 'tackle', KeyR: 'skill', KeyC: 'dash' }
 const EMOTE_KEYS = { KeyT: 0, KeyG: 1, KeyB: 2 }
-const WEAPON_KEYS = { Digit1: 'pulsa', Digit2: 'dorong', Digit3: 'magnet' }
 const SKIP_KEYS = ['Space', 'Enter', 'KeyE', 'KeyF', 'KeyQ']
 const SPRINT_KEYS = ['ShiftLeft', 'ShiftRight']
 
@@ -43,9 +42,7 @@ export function useKeyboard() {
       const { input } = game
       if (MOVE_KEYS[event.code]) input.setKey(MOVE_KEYS[event.code], pressed)
       else if (SPRINT_KEYS.includes(event.code)) input.setSprint(pressed)
-      else if (WEAPON_KEYS[event.code]) {
-        if (pressed) input.selectWeapon(WEAPON_KEYS[event.code])
-      } else if (event.code in EMOTE_KEYS) {
+      else if (event.code in EMOTE_KEYS) {
         if (pressed && !event.repeat) game.emote(EMOTE_KEYS[event.code])
       } else if (ACTION_KEYS[event.code]) {
         if (!event.repeat) {

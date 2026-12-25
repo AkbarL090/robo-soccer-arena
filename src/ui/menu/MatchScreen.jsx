@@ -10,12 +10,13 @@ const changeOption = (key, value) => game.setOption(key, value)
 export default function MatchScreen() {
   const ready = useGameState((state) => state.ready)
   const mode = useGameState((state) => state.mode)
+  const weapon = useGameState((state) => state.weapon)
   const teamSize = Number(useGameState((state) => state.teamSize))
   const rows = (team) =>
     TEAMS[team].robots.slice(0, teamSize).map((name, slot) => ({
       number: slot + 1,
       name,
-      note: slot === 0 ? 'Kiper' : mode === 'senjata' ? WEAPONS[HOME_WEAPONS[slot]].label : 'Lapangan',
+      note: slot === 0 ? 'Kiper' : mode === 'senjata' ? WEAPONS[team === 'A' && slot === 1 ? weapon : HOME_WEAPONS[team][slot]].label : 'Lapangan',
     }))
 
   return (

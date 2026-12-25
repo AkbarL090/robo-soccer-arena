@@ -69,6 +69,7 @@ Milestone dianggap selesai hanya jika `lint` dan `build` lolos, dan game sudah d
 - Perubahan pada `src/match/simulation.js` atau data robot yang tampil di layar harus diikuti di `src/net/codec.js`, supaya tamu main bareng melihat hal yang sama.
 - Kunci API rahasia tidak boleh memakai awalan `VITE_` dan tidak boleh diimpor dari `src/`.
 - Barang koleksi hanya boleh mengubah tampilan. Bahu, sabuk, lutut, dan visor robot tetap sewarna tim di semua skin.
+- Senjata baru ditambahkan di urutan paling bawah `WEAPONS`, karena nomornya dipakai data main bareng. Bentuk dan namanya rancangan sendiri, bukan merek nyata. Bagian yang bisa dicat masuk lapisan `cover` di `src/robot/weaponModel.js`.
 - Koin hanya dari bermain, tanpa uang sungguhan, dan angka peluang di layar harus sama dengan `src/config/cosmetics.js`.
 - Ukuran kontrol sentuh memakai `--small`, `--main`, dan `--stick` di `src/App.css`, yang mengikuti tinggi layar. Uji juga di 800 x 270, karena bilah browser ponsel memakan banyak tempat.
 - Pakai instancing untuk objek berulang seperti kursi dan lampu.

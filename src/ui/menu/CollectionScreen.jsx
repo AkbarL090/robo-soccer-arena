@@ -2,8 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { EMOTE_KEYS, GACHA, KINDS, PRIZES, RARITIES, REWARDS } from '../../config/cosmetics'
 import { game } from '../../match/game'
 import { useGameState } from '../../match/useGameState'
+import { usePanelEdge } from './usePanelEdge'
 
-const TABS = { gacha: 'Gacha', skin: 'Skin', bola: 'Bola', emote: 'Emote' }
+const TABS = { gacha: 'Gacha', skin: 'Skin', bola: 'Bola', senjata: 'Senjata', emote: 'Emote' }
 const photo = (kind, id) => `/koleksi/${kind}-${id}.webp`
 const itemOf = ({ kind, id }) => KINDS[kind].items[id]
 const number = (value) => value.toLocaleString('id-ID')
@@ -179,14 +180,7 @@ export default function CollectionScreen() {
   const isReady = useGameState((state) => state.ready)
   const isOpening = useGameState((state) => state.gachaView === 'tendang')
 
-  useEffect(() => {
-    const measure = () => {
-      game.panelLeft = panel.current.getBoundingClientRect().left / window.innerWidth
-    }
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [])
+  usePanelEdge(panel)
 
   useEffect(() => {
     if (tab !== 'gacha' || !isReady) return undefined

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { DIFFICULTIES } from '../../config/ai'
 import { ARENAS } from '../../config/arenas'
-import { GAME_MODES, TEAM_SIZES } from '../../config/weapons'
+import { GAME_MODES, TEAM_SIZES, WEAPONS } from '../../config/weapons'
+import { game } from '../../match/game'
 import { useGameState } from '../../match/useGameState'
 import OptionGroup from '../OptionGroup'
 
@@ -18,6 +19,20 @@ function ArenaPicker({ value, onChange }) {
         </button>
       ))}
     </div>
+  )
+}
+
+/** Senjata yang dibawa pemain sepanjang laga. */
+function WeaponButton() {
+  const weapon = useGameState((state) => state.weapon)
+  return (
+    <button type="button" className="weapon-button" onClick={() => game.go('senjata')}>
+      <img src={`/senjata/${weapon}.webp`} alt="" />
+      <span>
+        <b>{WEAPONS[weapon].label}</b>
+        <small>Ganti senjata</small>
+      </span>
+    </button>
   )
 }
 
@@ -40,7 +55,10 @@ export default function MatchDock({ onChange, readOnly = false, children }) {
             {TEAM_SIZES[teamSize].label}, {GAME_MODES[mode].label.toLowerCase()}, AI {DIFFICULTIES[difficulty].label.toLowerCase()}
           </p>
         </div>
-        <div className="dock-action">{children}</div>
+        <div className="dock-action">
+          {mode === 'senjata' && <WeaponButton />}
+          {children}
+        </div>
       </div>
     )
   }
@@ -52,6 +70,7 @@ export default function MatchDock({ onChange, readOnly = false, children }) {
         <OptionGroup label="Mode" options={GAME_MODES} value={mode} onChange={choose('mode')} />
         <OptionGroup label="Format" options={TEAM_SIZES} value={teamSize} onChange={choose('teamSize')} />
         <OptionGroup label="AI" options={DIFFICULTIES} value={difficulty} onChange={choose('difficulty')} />
+        {mode === 'senjata' && <WeaponButton />}
       </div>
       <div className="dock-action">{children}</div>
     </div>

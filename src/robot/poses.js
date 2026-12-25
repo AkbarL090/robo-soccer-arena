@@ -122,14 +122,25 @@ function stagger(pose, remaining, time) {
   pose.kneeR += amount * 0.5
 }
 
-/** Lengan kanan terangkat lurus ke arah bidikan. */
-function aim(pose, amount) {
-  pose.armRX = lerp(pose.armRX, -1.45, amount)
-  pose.armRZ = lerp(pose.armRZ, 0.02, amount)
-  pose.elbowR = lerp(pose.elbowR, -0.1, amount)
-  pose.armLX = lerp(pose.armLX, -0.9, amount)
-  pose.elbowL = lerp(pose.elbowL, -1.1, amount)
-  pose.chestY = lerp(pose.chestY, 0.16, amount)
+/**
+ * Senjata dipegang dengan dua tangan. Lengan kanan menyerong ke dalam dan dada berputar sebaliknya,
+ * sehingga laras tetap lurus ke depan dan tangan kiri menjangkau bagian bawahnya.
+ */
+const CARRY = { armRX: -0.31, armRZ: 0.79, elbowR: -0.5, armLX: -0.75, armLZ: -0.35, elbowL: -0.05, chestY: -0.75 }
+const AIM = { armRX: -0.57, armRZ: 0.8, elbowR: -0.79, armLX: -1.23, armLZ: -0.41, elbowL: -0.05, chestY: -0.53 }
+
+/** Laras turun saat tidak menembak, dan sedikit mengayun mengikuti langkah. */
+function carry(pose) {
+  const sway = pose.chestY * 0.5
+  Object.assign(pose, CARRY)
+  pose.chestY += sway
+}
+
+/** Senjata terangkat sejajar dada, laras lurus ke arah bidikan walau badan condong saat berlari. */
+function aim(pose) {
+  Object.assign(pose, AIM)
+  pose.armRX -= pose.chestX
+  pose.armLX -= pose.chestX
 }
 
 /** Baterai habis: robot terkulai sampai sistemnya menyala lagi. */
@@ -168,10 +179,11 @@ function dejected(pose) {
 }
 
 /** Menyusun pose target dari keadaan robot. */
-export function composePose(pose, { robot, time, phase, speed, forward, side, mood }) {
+export function composePose(pose, { robot, time, phase, speed, forward, side, mood, isArmed }) {
   for (const key in pose) pose[key] = 0
   idle(pose, time + robot.slot * 1.7)
   if (speed > 0.05) run(pose, phase, speed, forward, side)
+  if (isArmed) carry(pose)
 
   if (mood === 'menang') celebrate(pose, time + robot.slot * 0.3)
   else if (mood === 'kalah' && speed < 0.5) dejected(pose)
@@ -186,7 +198,7 @@ export function composePose(pose, { robot, time, phase, speed, forward, side, mo
   else if (action?.type === 'pass') kick(pose, action.time * (ACTIONS.kick.contact / ACTIONS.pass.contact), 0.55)
   else if (action?.type === 'tackle') tackle(pose, action.time)
   else if (action?.type === 'save') save(pose, action.time, action.side, action.height)
-  else if (robot.aimTime > 0) aim(pose, 1)
+  else if (robot.aimTime > 0) aim(pose)
   if (robot.emote?.time > 0) applyEmote(pose, robot.emote)
   if (robot.stagger > 0) stagger(pose, robot.stagger, time)
   if (robot.offline > 0) shutDown(pose, robot.offline)

@@ -1,3 +1,4 @@
+import { WEAPONS } from '../config/weapons'
 import { SOUND_LEVELS } from '../config/audio'
 import { clamp } from '../match/math'
 import { Samples } from './samples'
@@ -173,7 +174,7 @@ export class AudioEngine {
     const isPlayer = robot && robot === sim.controlled
     // Suara milik pemain sendiri selalu terdengar jelas.
     const place = isPlayer ? this.listener : robot
-    if (type === 'fire') this.playAt({ pulsa: 'pulse', dorong: 'cannon', magnet: 'hook' }[event.weapon], 0, place)
+    if (type === 'fire') this.playAt(WEAPONS[event.weapon].sound, 0, place)
     else if (type === 'explode') this.playAt('explosion', 0, event)
     else if (type === 'impact') this.playAt('impact', 0, event)
     else if (type === 'hit' && event.source === sim.controlled) this.play('hitMark')

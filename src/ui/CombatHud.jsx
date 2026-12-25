@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { SKILLS, WEAPONS, WEAPON_IDS } from '../config/weapons'
+import { SKILLS, WEAPONS } from '../config/weapons'
 import { game } from '../match/game'
 import { useGameState } from '../match/useGameState'
 
@@ -93,13 +93,10 @@ export default function CombatHud({ touch }) {
       </div>
       {!touch && (
         <div className="weapons">
-          <ol>
-            {WEAPON_IDS.map((id, index) => (
-              <li key={id} data-active={id === weapon}>
-                <kbd>{index + 1}</kbd> {WEAPONS[id].label}
-              </li>
-            ))}
-          </ol>
+          <p>
+            <b>{WEAPONS[weapon].label}</b> {WEAPONS[weapon].type}
+          </p>
+          <img src={`/senjata/${weapon}.webp`} alt="" />
           <div className="ammo">
             <span ref={live('ammo')} className="ammo-count" />
             <div className="bar">

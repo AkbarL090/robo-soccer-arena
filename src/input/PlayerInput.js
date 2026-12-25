@@ -15,7 +15,6 @@ export class PlayerInput {
   trigger = null
   skill = false
   dash = false
-  weapon = null
 
   reset() {
     this.keys = { up: false, down: false, left: false, right: false }
@@ -27,7 +26,6 @@ export class PlayerInput {
     this.trigger = null
     this.skill = false
     this.dash = false
-    this.weapon = null
   }
 
   setKey(direction, pressed) {
@@ -49,10 +47,6 @@ export class PlayerInput {
     else if (action === 'trigger') this.trigger = 'baru'
     else if (action === 'switch') this.wantsSwitch = true
     else this.pending = { type: action, time: BUFFER_TIME }
-  }
-
-  selectWeapon(id) {
-    this.weapon = id
   }
 
   release(action) {
@@ -104,9 +98,8 @@ export class PlayerInput {
     // Dari mata robot, badan selalu menghadap arah pandang dan bergerak menyamping.
     command.face = faceView ? yaw : null
     this.updateTrigger(sim, command, aim)
-    Object.assign(command, { skill: this.skill, dash: this.dash, weapon: this.weapon })
+    Object.assign(command, { skill: this.skill, dash: this.dash })
     this.skill = this.dash = false
-    this.weapon = null
 
     if (this.charging) robot.charge = Math.min(1, robot.charge + dt / ACTIONS.kick.chargeTime)
     this.applyPending(sim, robot, command, dt)

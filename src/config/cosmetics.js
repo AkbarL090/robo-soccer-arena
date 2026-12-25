@@ -64,6 +64,24 @@ export const EMOTES = {
   salto: { label: 'Salto', rarity: 'legendaris', note: 'Satu putaran penuh ke belakang.', duration: 1.5 },
 }
 
+/** Motif cat senjata. Satu motif cocok untuk semua senjata. */
+export const FINISHES = {
+  standar: { label: 'Standar', note: 'Warna asli tiap senjata.' },
+  gurun: { label: 'Loreng Gurun', rarity: 'biasa', note: 'Cokelat pasir, cocok di Pantai Senja.' },
+  hutan: { label: 'Loreng Hutan', rarity: 'biasa', note: 'Hijau dan cokelat tua.' },
+  karbon: { label: 'Serat Karbon', rarity: 'biasa', note: 'Anyaman hitam yang rapi.' },
+  jingga: { label: 'Jingga Proyek', rarity: 'biasa', note: 'Garis serong seperti pembatas jalan.' },
+  parang: { label: 'Batik Parang', rarity: 'langka', note: 'Motif parang di atas biru indigo.' },
+  digital: { label: 'Loreng Digital', rarity: 'langka', note: 'Kotak-kotak kecil abu-abu dan biru laut.' },
+  es: { label: 'Retak Es', rarity: 'langka', note: 'Putih kebiruan dengan garis retakan.' },
+  coretan: { label: 'Coretan Kampus', rarity: 'langka', note: 'Penuh stiker dan cat semprot.' },
+  naga: { label: 'Sisik Naga', rarity: 'epik', note: 'Sisik merah bertepi emas.' },
+  sirkuit: { label: 'Jalur Sirkuit', rarity: 'epik', note: 'Papan sirkuit yang jalurnya menyala.' },
+  emas: { label: 'Emas Batangan', rarity: 'legendaris', note: 'Berkilau dari popor sampai laras.' },
+  lahar: { label: 'Lahar', rarity: 'legendaris', note: 'Batu hitam dengan retakan membara.' },
+}
+export const DEFAULT_FINISH = 'standar'
+
 /** Tiga tombol emote saat bermain. */
 export const EMOTE_KEYS = ['T', 'G', 'B']
 export const DEFAULT_EMOTES = ['lambai', null, null]
@@ -71,6 +89,7 @@ export const DEFAULT_EMOTES = ['lambai', null, null]
 export const KINDS = {
   skin: { label: 'Skin', items: SKINS, starter: DEFAULT_SKIN },
   bola: { label: 'Bola', items: BALLS, starter: DEFAULT_BALL },
+  senjata: { label: 'Motif senjata', items: FINISHES, starter: DEFAULT_FINISH },
   emote: { label: 'Emote', items: EMOTES, starter: DEFAULT_EMOTES[0] },
 }
 

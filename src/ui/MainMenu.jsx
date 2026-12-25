@@ -7,6 +7,7 @@ import HomeScreen from './menu/HomeScreen'
 import MatchScreen from './menu/MatchScreen'
 import OnlineScreen from './menu/OnlineScreen'
 import NowPlaying from './menu/NowPlaying'
+import WeaponScreen from './menu/WeaponScreen'
 import SettingsScreen from './menu/SettingsScreen'
 import TitleScreen from './menu/TitleScreen'
 import { useArrowFocus } from './menu/useArrowFocus'
@@ -15,6 +16,7 @@ import './menu/menu.css'
 const SCREENS = {
   tanding: { title: 'Siapkan laga', Screen: MatchScreen },
   bareng: { title: 'Main bareng', Screen: OnlineScreen },
+  senjata: { title: 'Pilih senjata', Screen: WeaponScreen },
   koleksi: { title: 'Koleksi', Screen: CollectionScreen },
   atur: { title: 'Pengaturan', Screen: SettingsScreen },
 }
@@ -67,6 +69,7 @@ function Menu({ graphics, touch }) {
   const current = SCREENS[screen]
   const goBack = useCallback(() => {
     if (inRoom && screen === 'bareng') game.online.leave()
+    else if (screen === 'senjata') game.closeWeapons()
     else game.go('beranda')
   }, [inRoom, screen])
   useArrowFocus(root, current ? goBack : null)

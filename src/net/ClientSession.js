@@ -13,7 +13,7 @@ const SNAP_DISTANCE = 1.6
 const TELEPORT = 2.5
 const MAX_AHEAD = 40
 // Kejadian milik sendiri ditampilkan segera, tanpa menunggu jeda tampilan.
-const OWN_EVENTS = ['fire', 'skill', 'weapon', 'strike', 'hit', 'thunder', 'knockout']
+const OWN_EVENTS = ['fire', 'skill', 'strike', 'hit', 'thunder', 'knockout']
 const STATUS = [
   'exhausted', 'stamina', 'battery', 'energy', 'stagger', 'recovery', 'offline', 'shield', 'thunder', 'dash', 'reload', 'fireIn',
   'aimTime', 'aimFacing', 'weapon',
@@ -100,8 +100,7 @@ export class ClientSession {
     const me = this.sim.controlled
     if (!me) return
     const truth = snapshot.robots[this.sim.robots.indexOf(me)]
-    for (const key of STATUS) if (key !== 'weapon') me[key] = truth[key]
-    me.weapon = truth.weapon
+    for (const key of STATUS) me[key] = truth[key]
     me.ammo[truth.weapon] = truth.ammoLeft
     me.action = truth.action
 
@@ -180,9 +179,9 @@ export class ClientSession {
     Object.assign(command, ONE_SHOT)
   }
 
-  sendActs({ kick, pass, tackle, skill, dash, weapon }) {
-    if (!(kick || pass || tackle || skill || dash || weapon)) return
-    this.link.send({ t: 'act', act: { kick, pass: Boolean(pass), tackle, skill, dash, weapon } })
+  sendActs({ kick, pass, tackle, skill, dash }) {
+    if (!(kick || pass || tackle || skill || dash)) return
+    this.link.send({ t: 'act', act: { kick, pass: Boolean(pass), tackle, skill, dash } })
   }
 
   sendEmote(id) {

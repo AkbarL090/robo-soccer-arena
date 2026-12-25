@@ -242,6 +242,9 @@ Cara mencapainya: cahaya stadion dihitung sekali saat memuat, setiap robot adala
 
 - Aturan tempur ada di `src/match/combat.js`, angka keseimbangan di `src/config/weapons.js`, dan keputusan AI di `src/ai/combatBrain.js`.
 - Senjata hanya menguras baterai dan mendorong. Tidak ada kekerasan terhadap manusia, dan robot selalu menyala lagi.
+- Ada sepuluh senjata. Pemain memilih satu sebelum laga, dan senjata itu ikut berpindah saat pemain berganti robot. Robot AI membawa senjata tetap dari `HOME_WEAPONS`.
+- Magazen terisi sendiri jika tidak menembak 2,5 detik.
+- Motif senjata ada di `src/robot/finishes.js` dan hanya mengubah tampilan.
 - Target keseimbangan di tingkat Normal: robot mati di bawah 10% waktu, dan gol per laga setara mode Klasik.
 - Komentator memilih kalimat berdasarkan prioritas. Gol selalu memotong kalimat lain. Suaranya berupa klip AI di `public/voice/`, dibuat dengan `npm run voice`.
 

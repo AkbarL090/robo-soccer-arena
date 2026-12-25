@@ -12,7 +12,7 @@
 
 Robo Soccer Arena is a 3D soccer game where every player is a humanoid robot. Two teams of three or five robots play a three-minute match, and the team with more goals wins.
 
-You control one robot at a time and switch between teammates. AI controls the others. In weapon mode, robots also have a battery, three weapons and three skills, so you can stop an attack by shutting a robot down for a few seconds. Classic mode leaves all of that out.
+You control one robot at a time and switch between teammates. AI controls the others. In weapon mode, robots also have a battery, one of ten weapons and three skills, so you can stop an attack by shutting a robot down for a few seconds. Classic mode leaves all of that out.
 
 Everything runs in the browser, with no install and no account. It works on a laptop with a keyboard and on a phone with touch controls. The in-game text and commentary are in Indonesian.
 
@@ -33,7 +33,8 @@ Everything runs in the browser, with no install and no account. It works on a la
 - **Online rooms.** Share a five-character code, and AI takes the empty seats
 - **AI teammates and opponents.** Three difficulty levels
 - **Three cameras.** Behind the robot, through its eyes, or broadcast view
-- **Collection.** 34 robot skins, balls and emotes, paid for with coins earned by playing. They change looks only, and nothing costs real money
+- **Ten weapons.** Pick one before the match and carry it to the end
+- **Collection.** 47 robot skins, balls, weapon finishes and emotes, paid for with coins earned by playing. They change looks only, and nothing costs real money
 - **Presentation.** Indonesian commentary, goal replays, a crowd that reacts, and original menu music
 
 ## Arenas
@@ -73,7 +74,6 @@ Weapon mode adds these:
 | Key | Action |
 |---|---|
 | Left click | Fire, or kick while carrying the ball |
-| `1` `2` `3` or scroll | Change weapon |
 | `R` or right click | Shield, or Lightning Kick while carrying the ball |
 | `C` | Dash |
 
@@ -87,15 +87,29 @@ The game goes full screen on the first tap. Safari on iPhone does not allow that
 
 ### Weapon mode rules
 
+- You choose one weapon before kick-off, and it stays with you for the whole match.
 - The robot carrying the ball cannot fire, so passing and protection from teammates matter.
 - An empty battery shuts a robot down for three seconds. It restarts with a short shield.
 - Skill energy fills over time, and faster from hits, passes, tackles and saves.
 
-| Weapon | Use |
-|---|---|
-| Pulsa | Rapid shots that drain the battery bit by bit |
-| Meriam Dorong | A blast that throws opponents and the ball |
-| Kait Magnet | Pulls in a loose ball or an opponent |
+![All ten weapons: rifles, a shotgun, a sniper rifle, a machine gun, launchers, a magnet hook and a pulse rifle](docs/media/weapons.webp)
+
+| Weapon | Type | Best at |
+|---|---|---|
+| SR-47 | Assault rifle | Balanced at every range |
+| KR-16 | Carbine | The most accurate automatic |
+| SM-9 | Submachine gun | Very fast at short range |
+| SG-12 | Shotgun | Seven pellets, strongest up close |
+| SN-50 | Sniper rifle | One hit drains almost half a battery and knocks the ball loose |
+| MG-60 | Machine gun | 40 rounds, but the longest reload of the bullet weapons |
+| GL-6 | Grenade launcher | Throws opponents and the ball |
+| RK-7 | Rocket launcher | The biggest blast, one rocket at a time |
+| KM-3 | Magnet hook | Pulls in a loose ball or an opponent |
+| PL-2 | Pulse rifle | Light, with a quick reload |
+
+The designs are original. The guns drain batteries and push robots around, and nobody gets destroyed.
+
+![First-person view with a painted KR-16](docs/media/first-person.webp)
 
 | Skill | Energy | Effect |
 |---|---|---|
@@ -105,9 +119,9 @@ The game goes full screen on the first tap. Safari on iPhone does not allow that
 
 ## Collection
 
-![All 14 robot skins, 10 balls and 10 emotes with their rarity](docs/media/collection.webp)
+![All 14 robot skins, 10 balls, 13 weapon finishes and 10 emotes with their rarity](docs/media/collection.webp)
 
-There are 34 items: 14 robot skins, 10 balls and 10 emotes. Three of them are yours from the start. The rest come out of chests, which a robot opens by kicking the ball at them.
+There are 47 items: 14 robot skins, 10 balls, 13 weapon finishes and 10 emotes. A finish fits every weapon. Four of them are yours from the start. The rest come out of chests, which a robot opens by kicking the ball at them.
 
 A finished match pays 100 coins for a win, 60 for a draw and 40 for a loss, plus 10 for each team goal up to five. One chest costs 100 coins.
 

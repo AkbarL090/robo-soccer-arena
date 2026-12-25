@@ -147,7 +147,6 @@ function SprintButton() {
 export default function TouchControls() {
   const hasWeapons = useGameState((state) => state.mode === 'senjata')
   const isOnline = useGameState((state) => Boolean(state.online))
-  const weapon = useGameState((state) => state.weapon)
   const live = useLiveButtons()
   // Tekan lama tidak boleh memunculkan menu konteks browser.
   return (
@@ -182,10 +181,10 @@ export default function TouchControls() {
               <ActionIcon name="dash" />
               Dash
             </ActionButton>
-            <button ref={live('weapon')} type="button" className="action action-weapon" aria-label="Ganti senjata" onPointerDown={() => game.cycleWeapon(1)}>
-              <ActionIcon name={weapon} />
+            <div ref={live('weapon')} className="action action-weapon">
+              <ActionIcon name="peluru" />
               <span ref={live('ammo')} />
-            </button>
+            </div>
           </>
         )}
       </div>

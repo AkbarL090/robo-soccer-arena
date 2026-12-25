@@ -56,7 +56,7 @@ export class ReplayPlayer {
       controlled: null,
       owner: null,
       goalSide: Math.sign(sim.ball.x) || 1,
-      robots: sim.robots.map(({ team, slot, role, direction, skin }) => ({ team, slot, role, direction, skin, charge: 0, previous: {} })),
+      robots: sim.robots.map(({ team, slot, role, direction, skin, finish }) => ({ team, slot, role, direction, skin, finish, charge: 0, previous: {} })),
       ball: { previous: {} },
       combat: { projectiles: [] },
       hasWeapons: sim.hasWeapons,

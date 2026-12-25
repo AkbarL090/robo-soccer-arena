@@ -11,7 +11,6 @@ const KEYBOARD = [
 ]
 const KEYBOARD_COMBAT = [
   ['Klik kiri', 'Tembak, atau tendang saat membawa bola'],
-  ['1 2 3 / scroll', 'Ganti senjata'],
   ['R / klik kanan', 'Perisai, atau Petir saat membawa bola'],
   ['C', 'Dash'],
 ]
@@ -25,7 +24,7 @@ const TOUCH = [
 const TOUCH_COMBAT = [
   ['Tembak', 'Berubah jadi Tendang saat membawa bola'],
   ['Perisai', 'Berubah jadi Petir saat membawa bola'],
-  ['Senjata', 'Ketuk tombol peluru untuk mengganti'],
+  ['Cincin peluru', 'Sisa peluru dan isi ulang'],
 ]
 
 export default function ControlsGuide({ touch, hasWeapons }) {

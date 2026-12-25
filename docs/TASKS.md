@@ -171,8 +171,16 @@ Keterangan: `[ ]` belum selesai, `[x]` selesai dan sudah diperiksa. Setiap miles
 - [x] M10-04 Layar Koleksi, barang bisa dicoba langsung di robot
 - [x] M10-05 10 emote di tombol T, G, B dan tombol sentuh
 - [x] M10-06 Skin, bola, dan emote terlihat oleh pemain lain saat main bareng
-- [ ] M10-07 Skin senjata dan efek gol khusus
+- [ ] M10-07 Efek gol khusus
 - [ ] M10-08 Pengguna menilai tampilan barang dan laju dapat koin
+
+## Gudang senjata
+
+- [x] G-01 Sepuluh senjata bergaya militer dengan sifat, suara, dan bentuk sendiri
+- [x] G-02 Satu senjata per laga, dipilih di layar Pilih senjata. Tombol 1, 2, 3 dan scroll tidak dipakai lagi
+- [x] G-03 12 motif senjata di gacha, terlihat oleh pemain lain saat main bareng
+- [x] G-04 Robot memegang senjata dengan dua tangan
+- [ ] G-05 Pengguna menilai kekuatan, suara, dan tampilan senjata di laptop dan ponsel
 
 ## Tampilan kedua dan persiapan portofolio
 

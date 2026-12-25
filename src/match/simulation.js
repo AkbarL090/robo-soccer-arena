@@ -8,7 +8,7 @@ import { assistedShotAngle, choosePassTarget, dribbleVelocity, passVelocity, sho
 import { chooseChaser } from '../ai/situation'
 import { followPlan, think } from '../ai/brain'
 import { followFight, thinkCombat, thinkSkill } from '../ai/combatBrain'
-import { ENERGY, SKILLS } from '../config/weapons'
+import { DEFAULT_WEAPON, ENERGY, HOME_WEAPONS, SKILLS, WEAPONS } from '../config/weapons'
 import { updateLocomotion } from '../robot/locomotion'
 import { Combat, createCombatState } from './combat'
 import { angleDelta, angleTo, clamp, distance } from './math'
@@ -20,7 +20,7 @@ const ROBOT_Y = ROBOT.height / 2 + 0.03
 const BALL_REST = BALL.radius
 const BOUNCE_COOLDOWN = 0.06
 const MIN_BOUNCE = 1.6
-export const ONE_SHOT = { kick: null, pass: null, tackle: false, fire: null, skill: false, dash: false, weapon: null }
+export const ONE_SHOT = { kick: null, pass: null, tackle: false, fire: null, skill: false, dash: false }
 export const emptyCommand = () => ({ x: 0, z: 0, sprint: false, face: null, ...ONE_SHOT })
 
 /**
@@ -58,7 +58,8 @@ export class MatchSimulation {
 
     this.drag = BALL.linearDamping
     this.hasWeapons = false
-    this.playerWeapon = 'pulsa'
+    // Senjata pilihan pemain, dibawa oleh robot mana pun yang sedang dikendalikan.
+    this.playerWeapon = DEFAULT_WEAPON
 
     this.robots = []
     this.ball = this.createBall(rapier)
@@ -127,7 +128,9 @@ export class MatchSimulation {
       plan: null,
       fight: null,
       thinkIn: 0,
-      ...createCombatState(slot),
+      homeWeapon: HOME_WEAPONS[team][slot],
+      weapon: HOME_WEAPONS[team][slot],
+      ...createCombatState(),
     }
   }
 
@@ -168,7 +171,9 @@ export class MatchSimulation {
     this.timeLeft = MATCH.duration
     this.kickingTeam = 'A'
     this.lastScorer = null
+    this.controlled = null
     this.robots.forEach((robot) => {
+      robot.weapon = robot.homeWeapon
       robot.stamina = 1
       robot.exhausted = false
       robot.energy = ENERGY.start
@@ -220,11 +225,17 @@ export class MatchSimulation {
       this.controlled.charge = 0
       this.controlled.plan = null
       this.controlled.thinkIn = 0
-      this.controlled.weapon = this.controlled.homeWeapon
+      if (!this.isShared) this.equip(this.controlled, this.controlled.homeWeapon)
     }
     this.controlled = robot
-    if (robot) robot.weapon = this.playerWeapon
+    if (robot) this.equip(robot, this.playerWeapon)
     this.onEvent({ type: 'control', robot })
+  }
+
+  equip(robot, weapon) {
+    robot.weapon = weapon
+    // Isi ulang yang sedang berjalan milik senjata sebelumnya.
+    robot.reload = robot.ammo[weapon] > 0 ? 0 : WEAPONS[weapon].reload
   }
 
   /** Kendali berpindah ke rekan yang paling dekat dengan bola. */
@@ -364,10 +375,7 @@ export class MatchSimulation {
     robot.ballCooldown = Math.max(0, robot.ballCooldown - dt)
     robot.saveCooldown = Math.max(0, robot.saveCooldown - dt)
 
-    if (this.hasWeapons) {
-      this.combat.updateRobot(robot, command, dt)
-      if (this.controlled === robot && command.weapon) this.playerWeapon = command.weapon
-    }
+    if (this.hasWeapons) this.combat.updateRobot(robot, command, dt)
     if (robot.offline > 0) command = emptyCommand()
 
     const free = !robot.action && robot.stagger <= 0 && robot.offline <= 0

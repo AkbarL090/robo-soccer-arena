@@ -1,18 +1,17 @@
 import { AudioEngine } from '../audio/AudioEngine'
 import { MusicPlayer } from '../audio/MusicPlayer'
-import { Collection, isEmote, packLook, readBall, readSkin } from '../collection/Collection'
+import { Collection, isEmote, packLook, readBall, readLook } from '../collection/Collection'
 import { matchReward } from '../collection/gacha'
 import { GachaScene } from '../collection/GachaScene'
 import { ARENAS } from '../config/arenas'
 import { Commentator } from '../commentary/Commentator'
 import { EYE_CAMERA, FOLLOW_CAMERA } from '../config/camera'
-import { DEFAULT_SKIN, EMOTES } from '../config/cosmetics'
+import { DEFAULT_FINISH, DEFAULT_SKIN, EMOTES } from '../config/cosmetics'
 import { GACHA_SCENE } from '../config/gachaScene'
 import { MATCH, REPLAY } from '../config/match'
 import { PHYSICS } from '../config/physics'
 import { isTouchDevice } from '../config/quality'
 import { displayName } from '../config/teams'
-import { WEAPON_IDS } from '../config/weapons'
 import { PlayerInput } from '../input/PlayerInput'
 import { advanceEmotes, startEmote } from '../robot/emotes'
 import { defaultPitch } from '../scene/cameraDirector'
@@ -27,7 +26,7 @@ import { createStore } from './store'
 const FEED_SIZE = 4
 // Tautan undangan (?ruang=KODE) langsung menuju layar main bareng.
 const FIRST_SCREEN = new URLSearchParams(window.location.search).has('ruang') ? 'bareng' : 'beranda'
-const PREPARE_SCREENS = ['tanding', 'bareng']
+const PREPARE_SCREENS = ['tanding', 'bareng', 'senjata']
 const FEED_TIME = 5
 // Fase saat emote boleh dipakai.
 const EMOTE_PHASES = ['countdown', 'playing', 'goal']
@@ -79,7 +78,6 @@ class Game {
     lastScorer: null,
     controlledNumber: 1,
     controlledTeam: 'A',
-    weapon: 'pulsa',
     caption: null,
     feed: [],
     voiceProvider: null,
@@ -154,7 +152,6 @@ class Game {
     if (event.type === 'emote') startEmote(event.robot, event.id)
     if (event.type === 'goal') this.celebrate(event.team)
     if (event.type === 'phase' && event.phase === 'finished') this.giveReward()
-    if (event.type === 'weapon' && event.robot === this.sim.controlled) this.store.set({ weapon: event.robot.weapon })
     this.recordCombat(event)
     this.commentator.handleEvent(event, this.sim)
     this.audio.handleEvent(event, this.sim)
@@ -320,12 +317,6 @@ class Game {
     return { minPitch: this.sim?.hasWeapons ? FOLLOW_CAMERA.shoulder.minPitch : FOLLOW_CAMERA.minPitch, maxPitch: FOLLOW_CAMERA.maxPitch }
   }
 
-  cycleWeapon(step) {
-    if (!this.sim?.hasWeapons) return
-    const index = WEAPON_IDS.indexOf(this.store.get().weapon)
-    this.input.selectWeapon(WEAPON_IDS[(index + step + WEAPON_IDS.length) % WEAPON_IDS.length])
-  }
-
   start() {
     if (!this.sim) return
     this.unlockAudio()
@@ -336,10 +327,11 @@ class Game {
     this.clearStage()
     this.dress()
     this.sim.autoSwitch = this.store.get().switchMode === 'otomatis'
-    const { difficulty, mode } = this.store.get()
+    const { difficulty, mode, weapon } = this.store.get()
+    this.sim.playerWeapon = weapon
     this.sim.start(difficulty, { hasWeapons: mode === 'senjata' })
     this.resetView()
-    this.store.set({ score: this.sim.score, lastScorer: null, weapon: this.sim.playerWeapon })
+    this.store.set({ score: this.sim.score, lastScorer: null })
   }
 
   // ---------- Main bareng ----------
@@ -348,7 +340,8 @@ class Game {
     const { sim, online } = this
     if (!online.isHost) return
     this.clearStage()
-    const { difficulty, mode } = this.store.get()
+    const { difficulty, mode, weapon } = this.store.get()
+    sim.playerWeapon = weapon
     sim.pilots.clear()
     sim.isShared = true
     this.store.set({ ballSkin: this.collection.state.equipped.bola })
@@ -356,7 +349,7 @@ class Game {
     online.session.begin()
     sim.setControlled(online.session.robotOf(online.room.uid))
     this.resetView()
-    this.store.set({ score: sim.score, lastScorer: null, weapon: sim.playerWeapon })
+    this.store.set({ score: sim.score, lastScorer: null })
   }
 
   startAsGuest({ settings, seat, names, looks = {}, ball, phase, score, lastScorer }) {
@@ -367,9 +360,10 @@ class Game {
     this.setPlayerNames(names, looks)
     this.store.set({ ballSkin: readBall(ball) })
     sim.placeForKickoff()
+    sim.playerWeapon = this.store.get().weapon
     sim.setControlled(null)
     sim.setControlled(sim.robotById(seat))
-    this.store.set({ score, lastScorer, weapon: sim.controlled?.weapon ?? 'pulsa' })
+    this.store.set({ score, lastScorer })
     this.handleEvent({ type: 'phase', phase })
     this.resetView()
   }
@@ -377,7 +371,8 @@ class Game {
   setPlayerNames(names, looks = {}) {
     this.sim?.robots.forEach((robot) => {
       robot.playerName = names[robot.id] ?? null
-      robot.skin = readSkin(looks[robot.id])
+      const { skin, finish } = readLook(looks[robot.id])
+      Object.assign(robot, { skin, finish })
     })
   }
 
@@ -387,11 +382,13 @@ class Game {
     // Dipanggil juga saat koleksi pertama dibuat, sebelum store siap.
     this.store?.set({ collection })
     this.dress()
+    this.online?.updateLook()
   }
 
   /** Tampilan yang dikirim ke pemain lain saat main bareng. */
   get myLook() {
-    return packLook(this.collection.state.equipped)
+    const { skin, senjata } = this.collection.state.equipped
+    return packLook({ skin, weapon: this.store.get().weapon, finish: senjata })
   }
 
   /** Main sendiri: seluruh Tim A memakai skinmu. Saat main bareng, skin diatur per orang. */
@@ -401,7 +398,9 @@ class Game {
     const { preview } = this
     const skin = preview?.kind === 'skin' ? preview.id : equipped.skin
     this.sim.robots.forEach((robot) => {
-      robot.skin = robot.team === 'A' ? skin : DEFAULT_SKIN
+      const isMine = robot.team === 'A'
+      robot.skin = isMine ? skin : DEFAULT_SKIN
+      robot.finish = isMine ? equipped.senjata : DEFAULT_FINISH
     })
     this.store.set({ ballSkin: preview?.kind === 'bola' ? preview.id : equipped.bola })
   }
@@ -527,6 +526,11 @@ class Game {
     this.store.set({ screen })
   }
 
+  /** Dari layar senjata kembali ke persiapan laga atau lobi. */
+  closeWeapons() {
+    this.go(this.online.room ? 'bareng' : 'tanding')
+  }
+
   toMenu() {
     if (this.online.room) this.online.leave()
     else this.showMenu()
@@ -572,6 +576,7 @@ class Game {
   setOption(key, value) {
     this.applyOption(key, value)
     saveSettings(this.store.get())
+    if (key === 'weapon') this.online.updateLook()
   }
 
   applyOption(key, value) {

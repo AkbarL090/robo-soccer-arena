@@ -3,6 +3,7 @@ import { RARITIES } from '../config/cosmetics'
 import { FIELD, GOAL } from '../config/field'
 import { STADIUM } from '../config/stadium'
 import { TEAMS } from '../config/teams'
+import { WEAPONS } from '../config/weapons'
 import { clamp, lerp } from '../match/math'
 import { ParticlePool } from './ParticlePool'
 
@@ -97,8 +98,8 @@ export class EffectsDirector {
     if (type === 'fire') this.muzzle(event)
     else if (type === 'impact') this.burst(event, event.solid ? 7 : 12, 3.5, SHOT[event.team])
     else if (type === 'explode') {
-      this.burst(event, 46, 8, SHOT[event.team])
-      this.pulse(event, 2.8, event.team === 'A' ? '#ff9a4d' : '#8fbaff')
+      this.burst(event, 20 + event.radius * 10, 5 + event.radius, SHOT[event.team])
+      this.pulse(event, event.radius, event.team === 'A' ? '#ff9a4d' : '#8fbaff')
       this.puff(event, 9)
       this.addShake(0.16)
     } else if (type === 'hook') {
@@ -121,8 +122,17 @@ export class EffectsDirector {
   }
 
   muzzle({ robot, weapon, from }) {
-    const color = weapon === 'magnet' ? MAGNET : SHOT[robot.team]
-    this.sparks.emit({ ...from, color, glow: 1, life: 0.07, size: weapon === 'dorong' ? 0.6 : 0.3 })
+    const { kind, flash, damage, pellets = 1 } = WEAPONS[weapon]
+    const color = kind === 'hook' ? MAGNET : SHOT[robot.team]
+    const forward = { x: Math.sin(robot.aimFacing), z: Math.cos(robot.aimFacing) }
+    // Nyala api di ujung laras, sedangkan peluru dihitung dari dekat badan.
+    const place = { x: from.x + forward.x * flash, y: from.y, z: from.z + forward.z * flash }
+    const power = clamp((damage * pellets) / 45, 0, 1)
+    this.sparks.emit({ ...place, color, glow: 1, life: 0.06 + power * 0.03, size: 0.24 + power * 0.42 })
+    if (power < 0.4) return
+    this.puff(place, 2 + power * 3)
+    // Semburan gas roket keluar dari belakang tabung.
+    if (weapon === 'roket') this.puff({ x: robot.x - forward.x * 0.5, y: from.y, z: robot.z - forward.z * 0.5 }, 8)
   }
 
   puff({ x, y, z }, amount) {

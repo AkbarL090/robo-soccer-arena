@@ -22,7 +22,7 @@ export class RobotAnimator {
     const { group, weapon } = this.model
     this.model.wear(robot.skin)
     weapon.mesh.visible = Boolean(stage.hasWeapons)
-    if (stage.hasWeapons) weapon.show(robot.weapon)
+    if (stage.hasWeapons) weapon.show(robot.weapon, robot.finish)
     group.visible = !(game.isFirstPerson && stage.controlled === robot)
     const { previous } = robot
     group.position.set(lerp(previous.x, robot.x, alpha), 0, lerp(previous.z, robot.z, alpha))
@@ -48,6 +48,7 @@ export class RobotAnimator {
       forward: Math.cos(heading),
       side: Math.sin(heading),
       mood: moodOf(robot, stage),
+      isArmed: Boolean(stage.hasWeapons),
     })
 
     // Selalu lewat jalan terpendek, supaya putaran emote tidak terlihat mundur di akhir.

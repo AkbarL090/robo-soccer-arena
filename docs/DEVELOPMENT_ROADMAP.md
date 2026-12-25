@@ -157,7 +157,7 @@ Publikasi ke hosting dilakukan hanya atas permintaan pengguna.
 
 **Tujuan:** alasan untuk terus bermain, tanpa memengaruhi kekuatan.
 
-**Lingkup:** koin dari pertandingan, skin robot, skin bola beserta jejaknya, emote, gacha, dan layar koleksi. Skin senjata dan efek gol khusus belum dibuat.
+**Lingkup:** koin dari pertandingan, skin robot, skin bola beserta jejaknya, emote, gacha, dan layar koleksi. Motif senjata menyusul, sedangkan efek gol khusus belum dibuat.
 
 **Aturan:** hanya koin game, peluang ditampilkan, item ganda ditukar menjadi koin, dan item hanya mengubah tampilan.
 

@@ -12,7 +12,7 @@
 
 Robo Soccer Arena adalah game sepak bola 3D yang semua pemainnya robot humanoid. Dua tim berisi tiga atau lima robot bertanding selama tiga menit, dan tim dengan gol terbanyak menang.
 
-Kamu mengendalikan satu robot dan bisa berpindah ke rekan satu tim. Robot lainnya digerakkan AI. Di mode senjata, robot juga punya baterai, tiga senjata, dan tiga skill, jadi serangan lawan bisa dihentikan dengan membuat robotnya mati beberapa detik. Mode Klasik tidak memakai semua itu.
+Kamu mengendalikan satu robot dan bisa berpindah ke rekan satu tim. Robot lainnya digerakkan AI. Di mode senjata, robot juga punya baterai, satu dari sepuluh senjata, dan tiga skill, jadi serangan lawan bisa dihentikan dengan membuat robotnya mati beberapa detik. Mode Klasik tidak memakai semua itu.
 
 Semuanya berjalan di browser, tanpa instalasi dan tanpa akun. Bisa dimainkan di laptop dengan keyboard dan di ponsel dengan kontrol sentuh.
 
@@ -33,7 +33,8 @@ Semuanya berjalan di browser, tanpa instalasi dan tanpa akun. Bisa dimainkan di 
 - **Main bareng.** Bagikan kode lima karakter, kursi kosong diisi AI
 - **Rekan dan lawan AI.** Tiga tingkat kesulitan
 - **Tiga kamera.** Belakang, Mata robot, dan Siaran
-- **Koleksi.** 34 skin robot, bola, dan emote, dibuka dengan koin dari bermain. Hanya mengubah tampilan dan tidak ada pembelian dengan uang
+- **Sepuluh senjata.** Pilih satu sebelum laga, lalu bawa sampai selesai
+- **Koleksi.** 47 skin robot, bola, motif senjata, dan emote, dibuka dengan koin dari bermain. Hanya mengubah tampilan dan tidak ada pembelian dengan uang
 - **Suasana.** Komentator berbahasa Indonesia, tayangan ulang gol, penonton yang bereaksi, dan musik menu orisinal
 
 ## Lapangan
@@ -73,7 +74,6 @@ Tambahan di mode senjata:
 | Tombol | Aksi |
 |---|---|
 | Klik kiri | Menembak, atau menendang saat membawa bola |
-| `1` `2` `3` atau scroll | Mengganti senjata |
 | `R` atau klik kanan | Perisai, atau Tendangan Petir saat membawa bola |
 | `C` | Dash |
 
@@ -87,15 +87,29 @@ Game masuk ke layar penuh saat pertama diketuk. Safari di iPhone tidak menyediak
 
 ### Aturan mode senjata
 
+- Satu senjata dipilih sebelum kick-off dan dibawa sepanjang laga.
 - Pembawa bola tidak bisa menembak, jadi operan dan perlindungan dari rekan penting.
 - Robot yang baterainya habis mati selama 3 detik, lalu menyala lagi dengan perisai singkat.
 - Energi skill terisi seiring waktu, dan lebih cepat dari tembakan yang kena, operan, tackle, dan penyelamatan.
 
-| Senjata | Kegunaan |
-|---|---|
-| Pulsa | Tembakan cepat, menguras baterai sedikit demi sedikit |
-| Meriam Dorong | Ledakan yang mementalkan lawan dan bola |
-| Kait Magnet | Menarik bola bebas atau lawan |
+![Sepuluh senjata: senapan, shotgun, senapan runduk, senapan mesin, pelontar, kait magnet, dan senapan pulsa](docs/media/weapons.webp)
+
+| Senjata | Jenis | Kelebihan |
+|---|---|---|
+| SR-47 | Senapan serbu | Seimbang di semua jarak |
+| KR-16 | Karabin | Paling teliti di antara senjata otomatis |
+| SM-9 | Pistol mitraliur | Sangat cepat di jarak dekat |
+| SG-12 | Shotgun | Tujuh butir, paling kuat dari dekat |
+| SN-50 | Senapan runduk | Satu peluru menguras hampir separuh baterai dan melepaskan bola |
+| MG-60 | Senapan mesin | 40 peluru, tetapi isi ulangnya lama |
+| GL-6 | Pelontar granat | Mementalkan lawan dan bola |
+| RK-7 | Peluncur roket | Ledakan terbesar, satu roket setiap kali |
+| KM-3 | Kait magnet | Menarik bola bebas atau lawan |
+| PL-2 | Senapan pulsa | Ringan dan cepat diisi ulang |
+
+Semua rancangannya orisinal. Senjata menguras baterai dan mendorong robot, tidak ada yang dihancurkan.
+
+![Tampilan mata robot dengan KR-16 yang dicat](docs/media/first-person.webp)
 
 | Skill | Energi | Efek |
 |---|---|---|
@@ -105,9 +119,9 @@ Game masuk ke layar penuh saat pertama diketuk. Safari di iPhone tidak menyediak
 
 ## Koleksi
 
-![Semua 14 skin robot, 10 bola, dan 10 emote beserta kelangkaannya](docs/media/collection.webp)
+![Semua 14 skin robot, 10 bola, 13 motif senjata, dan 10 emote beserta kelangkaannya](docs/media/collection.webp)
 
-Ada 34 barang: 14 skin robot, 10 bola, dan 10 emote. Tiga di antaranya sudah kamu miliki sejak awal. Sisanya keluar dari peti, yang dibuka robot dengan menendang bola ke arahnya.
+Ada 47 barang: 14 skin robot, 10 bola, 13 motif senjata, dan 10 emote. Satu motif cocok untuk semua senjata. Empat di antaranya sudah kamu miliki sejak awal. Sisanya keluar dari peti, yang dibuka robot dengan menendang bola ke arahnya.
 
 Laga yang selesai memberi 100 koin untuk menang, 60 untuk seri, dan 40 untuk kalah, ditambah 10 untuk tiap gol timmu, paling banyak lima gol. Satu peti seharga 100 koin.
 

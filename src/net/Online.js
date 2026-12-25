@@ -173,6 +173,12 @@ export class Online {
     this.room.setSettings(this.sharedSettings()).catch(() => {})
   }
 
+  updateLook() {
+    const look = this.game.myLook
+    if (!this.room || this.room.me.look === look) return
+    this.room.setLook(look).catch(() => {})
+  }
+
   setTeam(uid, team) {
     this.room.setTeam(uid, team).catch(() => {})
   }

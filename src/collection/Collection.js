@@ -1,4 +1,5 @@
-import { BALLS, DEFAULT_BALL, DEFAULT_EMOTES, DEFAULT_SKIN, EMOTES, GACHA, KINDS, PRIZES, RARITIES, SKINS } from '../config/cosmetics.js'
+import { BALLS, DEFAULT_BALL, DEFAULT_EMOTES, DEFAULT_FINISH, DEFAULT_SKIN, EMOTES, FINISHES, GACHA, KINDS, PRIZES, RARITIES, SKINS } from '../config/cosmetics.js'
+import { DEFAULT_WEAPON, WEAPONS } from '../config/weapons.js'
 import { drawPrize, randomUnit } from './gacha.js'
 
 const KEY = 'robo-soccer-arena-koleksi'
@@ -26,6 +27,7 @@ export function cleanCollection(saved) {
     equipped: {
       skin: owned.skin.includes(equipped.skin) ? equipped.skin : DEFAULT_SKIN,
       bola: owned.bola.includes(equipped.bola) ? equipped.bola : DEFAULT_BALL,
+      senjata: owned.senjata.includes(equipped.senjata) ? equipped.senjata : DEFAULT_FINISH,
       emotes,
     },
   }
@@ -123,8 +125,16 @@ export class Collection {
 
 // ---------- Tampilan yang dikirim ke pemain lain ----------
 
-export const packLook = ({ skin }) => skin
+/** Skin robot, senjata yang dibawa, dan motifnya, dalam satu teks pendek. */
+export const packLook = ({ skin, weapon, finish }) => [skin, weapon, finish].join(',')
 /** Isi kiriman orang lain diperiksa, karena bisa berasal dari versi game yang berbeda. */
-export const readSkin = (look) => (has(SKINS, look) ? look : DEFAULT_SKIN)
+export function readLook(look) {
+  const [skin, weapon, finish] = typeof look === 'string' ? look.split(',') : []
+  return {
+    skin: has(SKINS, skin) ? skin : DEFAULT_SKIN,
+    weapon: has(WEAPONS, weapon) ? weapon : DEFAULT_WEAPON,
+    finish: has(FINISHES, finish) ? finish : DEFAULT_FINISH,
+  }
+}
 export const readBall = (id) => (has(BALLS, id) ? id : DEFAULT_BALL)
 export const isEmote = (id) => has(EMOTES, id)

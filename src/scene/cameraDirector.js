@@ -99,7 +99,8 @@ export class CameraDirector {
 
   menuShot({ screen, previewKind, gachaView }) {
     if (gachaView) return `gacha-${gachaView}`
-    return screen === 'koleksi' && previewKind === 'bola' ? 'koleksi-bola' : screen
+    if (screen !== 'koleksi') return screen
+    return { bola: 'koleksi-bola', senjata: 'senjata' }[previewKind] ?? screen
   }
 
   /** beside: gambar digeser tanpa mengubah perspektif, supaya subjek tidak tertutup panel. */

@@ -104,6 +104,12 @@ export class Room {
     return this.backend.set(`${this.path}/players/${uid}/team`, team)
   }
 
+  /** Skin dan senjata boleh diganti selama di lobi. */
+  setLook(look) {
+    this.me.look = look
+    return this.backend.set(`${this.path}/players/${this.uid}/look`, look)
+  }
+
   kick(uid) {
     this.backend.remove(`${this.path}/players/${uid}`)
     return this.backend.remove(`${this.path}/link/${uid}`)

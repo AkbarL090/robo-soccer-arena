@@ -2,7 +2,7 @@ import { BALL } from '../config/ball'
 import { COLLISION } from '../config/colliders'
 import { FIELD, GOAL } from '../config/field'
 import { ACTIONS, ROBOT } from '../config/robot'
-import { BATTERY, ENERGY, HOME_WEAPONS, SKILLS, WEAPONS, WEAPON_IDS } from '../config/weapons'
+import { BATTERY, ENERGY, REST_REFILL, SKILLS, WEAPONS, WEAPON_IDS } from '../config/weapons'
 import { angleTo, clamp, distance } from './math'
 
 const MUZZLE = { side: 0.27, height: 0.98, forward: 0.42 }
@@ -10,12 +10,11 @@ const BODY_TOP = ROBOT.height + 0.06
 const CHEST = 0.95
 const AIM_HOLD = 0.4
 
-export const createCombatState = (slot) => ({
-  homeWeapon: HOME_WEAPONS[slot],
-  weapon: HOME_WEAPONS[slot],
+export const createCombatState = () => ({
   ammo: Object.fromEntries(WEAPON_IDS.map((id) => [id, WEAPONS[id].magazine])),
   reload: 0,
   fireIn: 0,
+  sinceFire: 0,
   aimTime: 0,
   aimFacing: 0,
   battery: BATTERY.max,
@@ -55,8 +54,8 @@ export class Combat {
   reset() {
     this.projectiles = []
     this.sim.robots.forEach((robot) => {
-      const { energy, weapon } = robot
-      Object.assign(robot, createCombatState(robot.slot), { energy, weapon })
+      const { energy } = robot
+      Object.assign(robot, createCombatState(), { energy })
     })
   }
 
@@ -87,19 +86,19 @@ export class Combat {
     this.gainEnergy(robot, ENERGY.perSecond * dt)
     if (robot.sinceHit > BATTERY.regenDelay) robot.battery = Math.min(BATTERY.max, robot.battery + BATTERY.regen * dt)
 
-    if (command.weapon) this.selectWeapon(robot, command.weapon)
     if (command.dash) this.dash(robot, command)
     if (command.skill) this.useSkill(robot)
     if (command.fire) this.fire(robot, command.fire)
   }
 
   updateReload(robot, dt) {
-    if (robot.reload <= 0) return
-    robot.reload -= dt
-    if (robot.reload <= 0) {
-      robot.reload = 0
-      robot.ammo[robot.weapon] = WEAPONS[robot.weapon].magazine
-    }
+    const { magazine } = WEAPONS[robot.weapon]
+    robot.sinceFire += dt
+    if (robot.reload > 0) {
+      robot.reload = Math.max(0, robot.reload - dt)
+      if (robot.reload > 0) return
+      robot.ammo[robot.weapon] = magazine
+    } else if (robot.sinceFire > REST_REFILL) robot.ammo[robot.weapon] = magazine
   }
 
   step(dt) {
@@ -109,15 +108,6 @@ export class Combat {
   }
 
   // ---------- Menembak ----------
-
-  selectWeapon(robot, id) {
-    if (!WEAPONS[id] || robot.weapon === id) return
-    robot.weapon = id
-    robot.fireIn = 0.25
-    // Senjata yang kosong mulai diisi ulang saat dipegang.
-    robot.reload = robot.ammo[id] > 0 ? 0 : WEAPONS[id].reload
-    this.emit('weapon', { robot })
-  }
 
   /** Pembawa bola tidak bisa menembak, supaya operan dan kerja sama tetap penting. */
   canFire(robot) {
@@ -129,28 +119,31 @@ export class Combat {
     const weapon = WEAPONS[robot.weapon]
     const angle = angleTo(robot, aim)
     const from = muzzleOf(robot, angle)
+    const jitter = () => (this.sim.random() - 0.5) * 2 * weapon.spread
     let dx = aim.x - from.x
     let dy = aim.y - from.y
     let dz = aim.z - from.z
-    const jitter = () => (this.sim.random() - 0.5) * 2 * weapon.spread
     const length = Math.hypot(dx, dy, dz) || 1
-    dx = dx / length + jitter()
-    dy = dy / length + jitter() * 0.5
-    dz = dz / length + jitter()
+    dx /= length
+    dy /= length
+    dz /= length
 
     robot.aimFacing = angle
     robot.aimTime = AIM_HOLD
     robot.fireIn = weapon.interval
+    robot.sinceFire = 0
     robot.ammo[robot.weapon]--
     if (robot.ammo[robot.weapon] <= 0) robot.reload = weapon.reload
     this.emit('fire', { robot, weapon: robot.weapon, from })
 
     if (weapon.kind === 'hook') this.castHook(robot, weapon, from, { x: dx, y: dy, z: dz })
     else {
-      this.projectiles.push({
-        weapon: robot.weapon, robot, team: robot.team, ...from,
-        vx: dx * weapon.speed, vy: dy * weapon.speed, vz: dz * weapon.speed, life: weapon.life,
-      })
+      for (let i = 0; i < (weapon.pellets ?? 1); i++) {
+        this.projectiles.push({
+          weapon: robot.weapon, robot, team: robot.team, ...from,
+          vx: (dx + jitter()) * weapon.speed, vy: (dy + jitter() * 0.5) * weapon.speed, vz: (dz + jitter()) * weapon.speed, life: weapon.life,
+        })
+      }
     }
   }
 
@@ -188,7 +181,7 @@ export class Combat {
 
   explode(shot, weapon) {
     const { sim } = this
-    this.emit('explode', { x: shot.x, y: Math.max(shot.y, 0.1), z: shot.z, team: shot.team })
+    this.emit('explode', { x: shot.x, y: Math.max(shot.y, 0.1), z: shot.z, team: shot.team, radius: weapon.blast })
     for (const robot of sim.robots) {
       if (robot.team === shot.team || robot.offline > 0) continue
       const range = distance(robot, shot)
@@ -267,7 +260,7 @@ export class Combat {
     target.vz += direction.z * push
     target.battery -= damage * (target.role === 'keeper' ? BATTERY.keeperArmor : 1)
     target.sinceHit = 0
-    if (source) this.gainEnergy(source, ENERGY.hit)
+    if (source) this.gainEnergy(source, ENERGY.hit * damage)
     this.emit('hit', { robot: target, source, damage })
 
     if (sim.owner === target && (dropsBall || damage >= BATTERY.dropDamage)) {

@@ -221,7 +221,7 @@ export function createRobotModel({ team, number, reflections, castShadow }) {
   mesh.updateMatrixWorld(true)
   mesh.bind(new Skeleton(JOINT_NAMES.map((name) => bones[name])))
 
-  // Terpasang di lengan bawah kanan. Laras mengikuti arah lengan bawah.
+  // Digenggam tangan kanan, popornya di atas lengan bawah. Laras mengikuti arah lengan bawah.
   const weapon = new WeaponModel()
   weapon.mesh.position.set(-0.02, -0.16, 0.05)
   weapon.mesh.rotation.x = Math.PI / 2

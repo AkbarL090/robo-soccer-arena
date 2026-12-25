@@ -1456,3 +1456,159 @@
       filter 0.12s;
   }
 }
+
+/* Memilih senjata */
+.weapon-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px 0 8px;
+  background: rgb(13 16 20 / 0.86);
+  text-align: left;
+}
+
+.weapon-button img {
+  width: 96px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.weapon-button b,
+.weapon-button small {
+  display: block;
+  line-height: 1.1;
+}
+
+.weapon-button small {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.dock-action .weapon-button {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.weapon-rule {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.weapon-items {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.weapon-items .item img {
+  aspect-ratio: 2.1;
+  padding: 6px 10px 0;
+}
+
+.weapon-items .item span {
+  color: var(--muted);
+}
+
+.weapon-items .item b {
+  color: var(--text);
+}
+
+.weapon-detail {
+  grid-template-columns: 1fr minmax(200px, 0.9fr);
+  border-left-color: var(--team-a);
+}
+
+.weapon-detail small {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.weapon-detail .primary {
+  grid-column: 1 / -1;
+}
+
+.stats {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+}
+
+.stats div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+.stats dd {
+  height: 7px;
+  margin: 0;
+  background: linear-gradient(90deg, #f2f4f5 calc(var(--share) * 100%), rgb(255 255 255 / 0.16) 0);
+}
+
+@media (max-height: 480px) {
+  .weapon-rule {
+    display: none;
+  }
+
+  .weapon-items {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  }
+
+  .weapon-items .item span {
+    font-size: 0.875rem;
+  }
+
+  .weapon-detail {
+    grid-template-columns: minmax(0, 0.7fr) 1.5fr auto;
+    gap: 6px 14px;
+  }
+
+  .weapon-detail h2 small {
+    display: block;
+    font-size: 0.875rem;
+  }
+
+  .dock > .dock-note {
+    display: none;
+  }
+
+  .weapon-detail p {
+    display: none;
+  }
+
+  .weapon-detail .primary {
+    grid-column: auto;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 12px;
+  }
+
+  .stats div {
+    grid-template-columns: 58px 1fr;
+  }
+
+  .stats dt {
+    font-size: 0.8125rem;
+  }
+
+  .weapon-button {
+    padding: 0 10px 0 4px;
+  }
+
+  .weapon-button img {
+    width: 64px;
+    height: 34px;
+  }
+
+  .dock-action .weapon-button {
+    margin-bottom: 4px;
+  }
+}

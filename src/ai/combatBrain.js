@@ -1,9 +1,9 @@
-import { SKILLS, WEAPONS } from '../config/weapons'
+import { SKILLS, WEAPONS, weaponReach } from '../config/weapons'
 import { angleDelta, angleTo, distance, distanceToSegment } from '../match/math'
 
 const SIGHT = 12
 const CHEST = 0.95
-const ready = (robot, id) => robot.ammo[id] > 0 && (robot.weapon !== id || robot.reload <= 0)
+const isReady = (robot) => robot.reload <= 0 && robot.ammo[robot.weapon] > 0
 
 /** Tidak menembak jika rekan sendiri berdiri di jalur peluru. */
 const isClear = (match, robot, target) =>
@@ -28,34 +28,30 @@ export function findTarget(match, robot, sight = SIGHT, cone = Math.PI) {
   return best
 }
 
-function chooseWeapon(match, robot, target) {
-  const range = distance(robot, target)
-  if (match.owner === target && ready(robot, 'magnet') && range < WEAPONS.magnet.range * 0.7) return 'magnet'
-  if (ready(robot, 'dorong') && range < 8) return 'dorong'
-  return 'pulsa'
-}
+/** Jarak yang masih masuk akal untuk menembak. Peluru lambat mudah meleset dari jauh. */
+const usefulRange = (weapon) => Math.min(SIGHT, weaponReach(weapon) * 0.85, weapon.kind === 'blast' ? 8 : SIGHT)
 
 /** Keputusan tempur, dibuat bersamaan dengan keputusan posisi. */
 export function thinkCombat(match, robot, skill, random) {
   robot.fight = null
   if (match.owner === robot) return
-  if (robot.role === 'keeper' && distance(robot, match.ball) > 9) return
+  if (!isReady(robot) || (robot.role === 'keeper' && distance(robot, match.ball) > 9)) return
+  const weapon = WEAPONS[robot.weapon]
 
   // Menarik bola liar yang tidak dijaga siapa pun.
   const { ball } = match
   const gap = distance(robot, ball)
-  if (!match.owner && gap > 3 && gap < 9 && ball.charged <= 0 && robot.homeWeapon === 'magnet' && ready(robot, 'magnet') && random() < skill.fireChance) {
-    robot.fight = { target: ball, weapon: 'magnet', shots: 1 }
+  if (!match.owner && gap > 3 && gap < 9 && ball.charged <= 0 && weapon.kind === 'hook' && random() < skill.fireChance) {
+    robot.fight = { target: ball, shots: 1 }
     return
   }
-  const target = findTarget(match, robot)
+  const target = findTarget(match, robot, usefulRange(weapon))
   const eager = target && match.owner === target ? 1.6 : 0.8
   if (!target || random() > skill.fireChance * eager || !isClear(match, robot, target)) return
-  const weapon = chooseWeapon(match, robot, target)
+  const [least, most] = weapon.burst
   robot.fight = {
     target,
-    weapon,
-    shots: weapon === 'pulsa' ? 3 + Math.floor(random() * 4) : 1,
+    shots: least + Math.floor(random() * (most - least + 1)),
     error: () => (random() + random() - 1) * 2 * skill.weaponError,
   }
 }
@@ -77,17 +73,13 @@ export function thinkSkill(match, robot, skill, random, command) {
 export function followFight(match, robot, command) {
   const { fight } = robot
   if (!fight || match.owner === robot) return
-  if (robot.weapon !== fight.weapon) {
-    command.weapon = fight.weapon
-    return
-  }
   if (fight.shots <= 0 || fight.target.offline > 0) {
     robot.fight = null
     return
   }
   if (!match.combat.canFire(robot)) return
   const { target } = fight
-  const speed = WEAPONS[fight.weapon].speed ?? Infinity
+  const speed = WEAPONS[robot.weapon].speed ?? Infinity
   const lead = distance(robot, target) / speed
   const error = (fight.error?.() ?? 0) * distance(robot, target)
   command.fire = {

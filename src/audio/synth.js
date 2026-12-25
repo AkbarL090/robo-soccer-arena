@@ -219,6 +219,40 @@ export function pulse(ctx, noise, out, at) {
   burst(ctx, noise, out, at, { frequency: 3400, q: 0.8, peak: 0.12, decay: 0.035 })
 }
 
+/** Letupan senapan: sentakan rendah, letupan tajam, lalu gema pendek. */
+function shot(ctx, noise, out, at, { low, crack, peak, tail, decay }) {
+  const wobble = 0.94 + Math.random() * 0.12
+  tone(ctx, out, at, { from: low * wobble, to: 46, glide: 0.06, peak: peak * 0.9, decay: 0.07 })
+  burst(ctx, noise, out, at, { frequency: crack * wobble, to: crack * 0.35, q: 0.6, peak, attack: 0.001, decay: 0.05 })
+  burst(ctx, noise, out, at + 0.012, { filter: 'lowpass', frequency: 1500, to: 220, q: 0.5, peak: tail, attack: 0.01, decay })
+}
+
+export const rifle = (ctx, noise, out, at) => shot(ctx, noise, out, at, { low: 190, crack: 1900, peak: 0.42, tail: 0.2, decay: 0.2 })
+export const carbine = (ctx, noise, out, at) => shot(ctx, noise, out, at, { low: 230, crack: 2900, peak: 0.36, tail: 0.14, decay: 0.15 })
+export const smg = (ctx, noise, out, at) => shot(ctx, noise, out, at, { low: 280, crack: 3300, peak: 0.24, tail: 0.07, decay: 0.08 })
+export const machineGun = (ctx, noise, out, at) => shot(ctx, noise, out, at, { low: 150, crack: 1500, peak: 0.36, tail: 0.16, decay: 0.14 })
+
+/** Bunyi kokang: dua ketukan logam. */
+function rack(ctx, noise, out, at) {
+  burst(ctx, noise, out, at, { frequency: 2300, q: 3, peak: 0.16, decay: 0.045 })
+  burst(ctx, noise, out, at + 0.13, { frequency: 1700, q: 3, peak: 0.18, decay: 0.055 })
+}
+
+export function shotgun(ctx, noise, out, at) {
+  shot(ctx, noise, out, at, { low: 130, crack: 1100, peak: 0.62, tail: 0.36, decay: 0.32 })
+  rack(ctx, noise, out, at + 0.36)
+}
+
+export function sniper(ctx, noise, out, at) {
+  shot(ctx, noise, out, at, { low: 160, crack: 2400, peak: 0.66, tail: 0.34, decay: 0.7 })
+  rack(ctx, noise, out, at + 0.55)
+}
+
+export function rocket(ctx, noise, out, at) {
+  tone(ctx, out, at, { from: 160, to: 50, glide: 0.2, peak: 0.45, decay: 0.24 })
+  burst(ctx, noise, out, at, { frequency: 500, to: 1900, q: 0.6, peak: 0.5, attack: 0.02, decay: 0.55 })
+}
+
 export function cannon(ctx, noise, out, at) {
   tone(ctx, out, at, { from: 210, to: 42, glide: 0.18, peak: 0.6, decay: 0.26 })
   burst(ctx, noise, out, at, { filter: 'lowpass', frequency: 1300, to: 240, q: 0.7, peak: 0.45, decay: 0.2 })

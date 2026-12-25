@@ -1,8 +1,7 @@
-import { isEmote, readSkin } from '../collection/Collection'
-import { DEFAULT_SKIN } from '../config/cosmetics'
+import { isEmote, packLook, readLook } from '../collection/Collection'
+import { DEFAULT_FINISH, DEFAULT_SKIN } from '../config/cosmetics'
 import { ONLINE } from '../config/online'
 import { PHYSICS } from '../config/physics'
-import { WEAPON_IDS } from '../config/weapons'
 import { clamp } from '../match/math'
 import { decodeInput, encodeSnapshot, packEvent } from './codec'
 import { PeerLink } from './PeerLink'
@@ -88,8 +87,8 @@ export class HostSession {
     this.seats.delete(uid)
     if (!robot) return
     this.sim.pilots.remove(robot)
-    robot.playerName = null
-    robot.skin = DEFAULT_SKIN
+    this.undress(robot)
+    this.sim.equip(robot, robot.homeWeapon)
     this.sendNames()
   }
 
@@ -97,14 +96,15 @@ export class HostSession {
     return this.seats.has(uid) ? this.sim.robotById(this.seats.get(uid)) : null
   }
 
+  undress(robot) {
+    Object.assign(robot, { playerName: null, skin: DEFAULT_SKIN, finish: DEFAULT_FINISH })
+  }
+
   // ---------- Pertandingan ----------
 
   begin() {
     this.seats.clear()
-    this.sim.robots.forEach((robot) => {
-      robot.playerName = null
-      robot.skin = DEFAULT_SKIN
-    })
+    this.sim.robots.forEach((robot) => this.undress(robot))
     this.isPlaying = true
     this.fillSeats()
   }
@@ -123,8 +123,9 @@ export class HostSession {
     for (const uid of added) {
       const robot = this.robotOf(uid)
       const { name, look } = this.players.find((player) => player.uid === uid)
-      robot.playerName = name
-      robot.skin = readSkin(look)
+      const { skin, weapon, finish } = readLook(look)
+      Object.assign(robot, { playerName: name, skin, finish })
+      sim.equip(robot, weapon)
       if (uid !== this.room.uid) sim.pilots.add(robot)
     }
     if (!added.length) return
@@ -138,7 +139,7 @@ export class HostSession {
   }
 
   get looks() {
-    return Object.fromEntries([...this.seats].map(([, seat]) => [seat, this.sim.robotById(seat).skin]))
+    return Object.fromEntries([...this.seats].map(([, seat]) => [seat, packLook(this.sim.robotById(seat))]))
   }
 
   sendStart(uid) {
@@ -201,14 +202,13 @@ export class HostSession {
     if (!robot) return
     if (message.t === 'emote') this.playEmote(robot, message.id)
     if (message.t !== 'act') return
-    const { kick, pass, tackle, skill, dash, weapon } = message.act ?? {}
+    const { kick, pass, tackle, skill, dash } = message.act ?? {}
     this.sim.pilots.act(robot, {
       kick: kick ? { power: clamp(Number(kick.power) || 0, 0, 1) } : null,
       pass: Boolean(pass),
       tackle: Boolean(tackle),
       skill: Boolean(skill),
       dash: Boolean(dash),
-      weapon: WEAPON_IDS.includes(weapon) ? weapon : null,
     })
   }
 

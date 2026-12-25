@@ -10,6 +10,7 @@ import Stadium from '../stadium/Stadium'
 import { useArena } from '../stadium/useArena'
 import Effects from '../vfx/Effects'
 import GachaStage from '../vfx/GachaStage'
+import WeaponShowcase from '../vfx/WeaponShowcase'
 import AdaptiveQuality from './AdaptiveQuality'
 import BlobShadows from './BlobShadows'
 import CameraRig from './CameraRig'
@@ -39,6 +40,7 @@ export default function GameScene({ quality, debug }) {
       <Ball castShadow={hasShadows} />
       <PlayerMarker />
       <GachaStage quality={quality} />
+      <WeaponShowcase />
       <Effects amount={quality.effects} />
       {!hasShadows && <BlobShadows />}
       <CameraRig />

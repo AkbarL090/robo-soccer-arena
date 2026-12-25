@@ -3,7 +3,10 @@ import { WEAPON_IDS } from '../config/weapons'
 const ACTIONS = ['kick', 'pass', 'tackle', 'save']
 const TEAMS = ['A', 'B']
 const TAU = Math.PI * 2
-const MAX_BYTES = 1400
+const MAX_BYTES = 1600
+// Peluru tercepat 60 m/s. Skala ini memuat sampai 65 m/s.
+const SHOT_SPEED = 500
+const MAX_SHOTS = 48
 
 const wrapAngle = (angle) => angle - TAU * Math.round(angle / TAU)
 
@@ -141,12 +144,12 @@ export function encodeSnapshot(sim, time, stepTime) {
   out.u8(ball.charged > 0 ? indexOf(robots, ball.chargedBy) : 0)
   out.u8(robots.length)
   for (const robot of robots) writeRobot(out, robot, sim.pilots.ackOf(robot, stepTime))
-  const shots = sim.combat.projectiles.slice(-40)
+  const shots = sim.combat.projectiles.slice(-MAX_SHOTS)
   out.u8(shots.length)
   for (const shot of shots) {
     out.u8(WEAPON_IDS.indexOf(shot.weapon))
     out.u8(indexOf(robots, shot.robot))
-    for (const key of ['x', 'y', 'z', 'vx', 'vy', 'vz']) out.i16(shot[key], key[0] === 'v' ? 900 : 1000)
+    for (const key of ['x', 'y', 'z', 'vx', 'vy', 'vz']) out.i16(shot[key], key[0] === 'v' ? SHOT_SPEED : 1000)
     out.u8(shot.life, 100)
   }
   return out.bytes()
@@ -165,7 +168,7 @@ export function decodeSnapshot(bytes) {
   snapshot.robots = Array.from({ length: input.u8() }, () => readRobot(input))
   snapshot.shots = Array.from({ length: input.u8() }, () => {
     const shot = { weapon: WEAPON_IDS[input.u8()], robot: input.u8() - 1 }
-    for (const key of ['x', 'y', 'z', 'vx', 'vy', 'vz']) shot[key] = input.i16(key[0] === 'v' ? 900 : 1000)
+    for (const key of ['x', 'y', 'z', 'vx', 'vy', 'vz']) shot[key] = input.i16(key[0] === 'v' ? SHOT_SPEED : 1000)
     shot.life = input.u8(100)
     return shot
   })
