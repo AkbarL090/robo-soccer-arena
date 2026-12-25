@@ -1,0 +1,956 @@
+{
+ "provider": "elevenlabs",
+ "request": "IKne3meq5aSn9XLyUdCD/eleven_v4",
+ "players": [
+  "Akbar",
+  "Revaldo",
+  "Eko",
+  "Agung",
+  "Aldi",
+  "Alan",
+  "Hikmal",
+  "Yesaya"
+ ],
+ "clips": {
+  "gol-1-raka": {
+   "file": "gol-1-raka.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Raka! Raka!",
+   "duration": 4.79
+  },
+  "gol-3": {
+   "file": "gol-3.mp3",
+   "script": "[shouting] GOOOOOL! Aduh, aduh, aduh! Cantik sekali golnya, Bung!",
+   "duration": 5.75
+  },
+  "bunuhDiri-2": {
+   "file": "bunuhDiri-2.mp3",
+   "script": "[laughing] Lho, lho, lho! Itu gawang sendiri, kawan!",
+   "duration": 4.08
+  },
+  "simpan-1-garda": {
+   "file": "simpan-1-garda.mp3",
+   "script": "[excited] Ditepis Garda! Gila, refleksnya!",
+   "duration": 3.19
+  },
+  "santai-1-bima": {
+   "file": "santai-1-bima.mp3",
+   "script": "[casual] Bola di kaki Bima.",
+   "duration": 1.68
+  },
+  "mulai-1": {
+   "file": "mulai-1.mp3",
+   "script": "[excited] Selamat datang di Robo Soccer Arena! Wah, tribun penuh sesak, Bung!",
+   "duration": 5.18
+  },
+  "mulai-2": {
+   "file": "mulai-2.mp3",
+   "script": "[excited] Halo pencinta bola robot! Peluit sebentar lagi berbunyi. Siap-siap!",
+   "duration": 4.47
+  },
+  "mulai-3": {
+   "file": "mulai-3.mp3",
+   "script": "[excited] Baterai penuh, senjata siap! Ini dia laga yang kita tunggu-tunggu!",
+   "duration": 4.94
+  },
+  "mulaiKlasik-1": {
+   "file": "mulaiKlasik-1.mp3",
+   "script": "[excited] Halo, Bung! Kali ini tanpa senjata. Murni adu kaki!",
+   "duration": 4.63
+  },
+  "mulaiKlasik-2": {
+   "file": "mulaiKlasik-2.mp3",
+   "script": "[excited] Kita mulai! Siapa yang bakal bawa pulang kemenangan?",
+   "duration": 3.51
+  },
+  "gol-1-garda": {
+   "file": "gol-1-garda.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Garda! Garda!",
+   "duration": 4.94
+  },
+  "gol-1-bima": {
+   "file": "gol-1-bima.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Bima! Bima!",
+   "duration": 4.63
+  },
+  "gol-1-sena": {
+   "file": "gol-1-sena.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Sena! Sena!",
+   "duration": 4.86
+  },
+  "gol-1-jati": {
+   "file": "gol-1-jati.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Jati! Jati!",
+   "duration": 4.55
+  },
+  "gol-1-karang": {
+   "file": "gol-1-karang.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Karang! Karang!",
+   "duration": 4.71
+  },
+  "gol-1-badai": {
+   "file": "gol-1-badai.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Badai! Badai!",
+   "duration": 4.71
+  },
+  "gol-1-naga": {
+   "file": "gol-1-naga.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Naga! Naga!",
+   "duration": 4.79
+  },
+  "gol-1-topan": {
+   "file": "gol-1-topan.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Topan! Topan!",
+   "duration": 4.71
+  },
+  "gol-1-guntur": {
+   "file": "gol-1-guntur.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Guntur! Guntur!",
+   "duration": 5.02
+  },
+  "gol-2-garda": {
+   "file": "gol-2-garda.mp3",
+   "script": "[shouting] Garda... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.86
+  },
+  "gol-2-bima": {
+   "file": "gol-2-bima.mp3",
+   "script": "[shouting] Bima... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.79
+  },
+  "gol-2-raka": {
+   "file": "gol-2-raka.mp3",
+   "script": "[shouting] Raka... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.79
+  },
+  "gol-2-sena": {
+   "file": "gol-2-sena.mp3",
+   "script": "[shouting] Sena... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.79
+  },
+  "gol-2-jati": {
+   "file": "gol-2-jati.mp3",
+   "script": "[shouting] Jati... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.79
+  },
+  "gol-2-karang": {
+   "file": "gol-2-karang.mp3",
+   "script": "[shouting] Karang... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.86
+  },
+  "gol-2-badai": {
+   "file": "gol-2-badai.mp3",
+   "script": "[shouting] Badai... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.86
+  },
+  "gol-2-naga": {
+   "file": "gol-2-naga.mp3",
+   "script": "[shouting] Naga... dan... GOOOOOL! Luar biasa!",
+   "duration": 5.02
+  },
+  "gol-2-topan": {
+   "file": "gol-2-topan.mp3",
+   "script": "[shouting] Topan... dan... GOOOOOL! Luar biasa!",
+   "duration": 5.02
+  },
+  "gol-2-guntur": {
+   "file": "gol-2-guntur.mp3",
+   "script": "[shouting] Guntur... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.94
+  },
+  "gol-4": {
+   "file": "gol-4.mp3",
+   "script": "[shouting] Masuk, masuk, MASUK! GOOOOOL!",
+   "duration": 3.82
+  },
+  "golSamakan-1": {
+   "file": "golSamakan-1.mp3",
+   "script": "[shouting] GOOOL! Sama kuat! [excited] Makin panas laga ini, Bung!",
+   "duration": 5.02
+  },
+  "golSamakan-2": {
+   "file": "golSamakan-2.mp3",
+   "script": "[excited] Waduh, disamakan! Kacau, kacau! Seru sekali ini!",
+   "duration": 5.18
+  },
+  "golUnggulJauh-1-tim-a": {
+   "file": "golUnggulJauh-1-tim-a.mp3",
+   "script": "[laughing] Pesta gol, Bung! Tim A sudah tidak ada obatnya!",
+   "duration": 5.02
+  },
+  "golUnggulJauh-1-tim-b": {
+   "file": "golUnggulJauh-1-tim-b.mp3",
+   "script": "[laughing] Pesta gol, Bung! Tim B sudah tidak ada obatnya!",
+   "duration": 4.86
+  },
+  "golUnggulJauh-2": {
+   "file": "golUnggulJauh-2.mp3",
+   "script": "[shouting] GOOOL lagi! [laughing] Kasihan kipernya, pusing tujuh keliling!",
+   "duration": 5.91
+  },
+  "bunuhDiri-1": {
+   "file": "bunuhDiri-1.mp3",
+   "script": "[gasps] Aduh... aduh! Masuk gawang sendiri, Bung!",
+   "duration": 4.32
+  },
+  "petir-1-garda": {
+   "file": "petir-1-garda.mp3",
+   "script": "[shouting] Tendangan petir, Garda! AWAS!",
+   "duration": 2.62
+  },
+  "petir-1-bima": {
+   "file": "petir-1-bima.mp3",
+   "script": "[shouting] Tendangan petir, Bima! AWAS!",
+   "duration": 2.62
+  },
+  "petir-1-raka": {
+   "file": "petir-1-raka.mp3",
+   "script": "[shouting] Tendangan petir, Raka! AWAS!",
+   "duration": 2.62
+  },
+  "petir-1-sena": {
+   "file": "petir-1-sena.mp3",
+   "script": "[shouting] Tendangan petir, Sena! AWAS!",
+   "duration": 2.72
+  },
+  "petir-1-jati": {
+   "file": "petir-1-jati.mp3",
+   "script": "[shouting] Tendangan petir, Jati! AWAS!",
+   "duration": 2.72
+  },
+  "petir-1-karang": {
+   "file": "petir-1-karang.mp3",
+   "script": "[shouting] Tendangan petir, Karang! AWAS!",
+   "duration": 2.8
+  },
+  "petir-1-badai": {
+   "file": "petir-1-badai.mp3",
+   "script": "[shouting] Tendangan petir, Badai! AWAS!",
+   "duration": 2.96
+  },
+  "petir-1-naga": {
+   "file": "petir-1-naga.mp3",
+   "script": "[shouting] Tendangan petir, Naga! AWAS!",
+   "duration": 2.62
+  },
+  "petir-1-topan": {
+   "file": "petir-1-topan.mp3",
+   "script": "[shouting] Tendangan petir, Topan! AWAS!",
+   "duration": 2.72
+  },
+  "petir-1-guntur": {
+   "file": "petir-1-guntur.mp3",
+   "script": "[shouting] Tendangan petir, Guntur! AWAS!",
+   "duration": 2.72
+  },
+  "petir-2": {
+   "file": "petir-2.mp3",
+   "script": "[shouting] Waduh, petir! Minggir semua, MINGGIR!",
+   "duration": 3.58
+  },
+  "simpan-1-karang": {
+   "file": "simpan-1-karang.mp3",
+   "script": "[excited] Ditepis Karang! Gila, refleksnya!",
+   "duration": 3.19
+  },
+  "simpan-2-garda": {
+   "file": "simpan-2-garda.mp3",
+   "script": "[excited] Tidak bisa lewat! Garda jadi tembok!",
+   "duration": 3.19
+  },
+  "simpan-2-karang": {
+   "file": "simpan-2-karang.mp3",
+   "script": "[excited] Tidak bisa lewat! Karang jadi tembok!",
+   "duration": 3.11
+  },
+  "simpan-3": {
+   "file": "simpan-3.mp3",
+   "script": "[laughing] Penyelamatan gemilang! Kipernya sarapan apa tadi pagi?",
+   "duration": 5.44
+  },
+  "tiang-1": {
+   "file": "tiang-1.mp3",
+   "script": "[gasps] Aduuuh! Kena tiang, Bung!",
+   "duration": 3.27
+  },
+  "tiang-2": {
+   "file": "tiang-2.mp3",
+   "script": "[shouting] Tiang! TIANG! Sedikit lagi itu!",
+   "duration": 3.82
+  },
+  "tumbang-1-garda": {
+   "file": "tumbang-1-garda.mp3",
+   "script": "[excited] Garda mati daya! Habis baterainya!",
+   "duration": 3.66
+  },
+  "tumbang-1-bima": {
+   "file": "tumbang-1-bima.mp3",
+   "script": "[excited] Bima mati daya! Habis baterainya!",
+   "duration": 3.58
+  },
+  "tumbang-1-raka": {
+   "file": "tumbang-1-raka.mp3",
+   "script": "[excited] Raka mati daya! Habis baterainya!",
+   "duration": 3.66
+  },
+  "tumbang-1-sena": {
+   "file": "tumbang-1-sena.mp3",
+   "script": "[excited] Sena mati daya! Habis baterainya!",
+   "duration": 3.43
+  },
+  "tumbang-1-jati": {
+   "file": "tumbang-1-jati.mp3",
+   "script": "[excited] Jati mati daya! Habis baterainya!",
+   "duration": 3.43
+  },
+  "tumbang-1-karang": {
+   "file": "tumbang-1-karang.mp3",
+   "script": "[excited] Karang mati daya! Habis baterainya!",
+   "duration": 3.04
+  },
+  "tumbang-1-badai": {
+   "file": "tumbang-1-badai.mp3",
+   "script": "[excited] Badai mati daya! Habis baterainya!",
+   "duration": 3.35
+  },
+  "tumbang-1-naga": {
+   "file": "tumbang-1-naga.mp3",
+   "script": "[excited] Naga mati daya! Habis baterainya!",
+   "duration": 3.43
+  },
+  "tumbang-1-topan": {
+   "file": "tumbang-1-topan.mp3",
+   "script": "[excited] Topan mati daya! Habis baterainya!",
+   "duration": 3.43
+  },
+  "tumbang-1-guntur": {
+   "file": "tumbang-1-guntur.mp3",
+   "script": "[excited] Guntur mati daya! Habis baterainya!",
+   "duration": 3.43
+  },
+  "tumbang-2": {
+   "file": "tumbang-2.mp3",
+   "script": "[laughing] Korslet, Bung! Satu robot tumbang!",
+   "duration": 4.63
+  },
+  "tumbang-3": {
+   "file": "tumbang-3.mp3",
+   "script": "[excited] Kena telak! Langsung padam!",
+   "duration": 2.54
+  },
+  "tumbangKiper-1-garda": {
+   "file": "tumbangKiper-1-garda.mp3",
+   "script": "[shouting] Kiper Garda tumbang! Gawang KOSONG!",
+   "duration": 3.35
+  },
+  "tumbangKiper-1-karang": {
+   "file": "tumbangKiper-1-karang.mp3",
+   "script": "[shouting] Kiper Karang tumbang! Gawang KOSONG!",
+   "duration": 3.27
+  },
+  "tumbangKiper-2": {
+   "file": "tumbangKiper-2.mp3",
+   "script": "[shouting] Kosong, kosong, KOSONG! Tembak, Bung!",
+   "duration": 3.74
+  },
+  "beruntun-1-garda": {
+   "file": "beruntun-1-garda.mp3",
+   "script": "[shouting] Garda mengamuk! Tidak ada yang selamat!",
+   "duration": 3.04
+  },
+  "beruntun-1-bima": {
+   "file": "beruntun-1-bima.mp3",
+   "script": "[shouting] Bima mengamuk! Tidak ada yang selamat!",
+   "duration": 3.19
+  },
+  "beruntun-1-raka": {
+   "file": "beruntun-1-raka.mp3",
+   "script": "[shouting] Raka mengamuk! Tidak ada yang selamat!",
+   "duration": 3.27
+  },
+  "beruntun-1-sena": {
+   "file": "beruntun-1-sena.mp3",
+   "script": "[shouting] Sena mengamuk! Tidak ada yang selamat!",
+   "duration": 3.04
+  },
+  "beruntun-1-jati": {
+   "file": "beruntun-1-jati.mp3",
+   "script": "[shouting] Jati mengamuk! Tidak ada yang selamat!",
+   "duration": 3.04
+  },
+  "beruntun-1-karang": {
+   "file": "beruntun-1-karang.mp3",
+   "script": "[shouting] Karang mengamuk! Tidak ada yang selamat!",
+   "duration": 3.04
+  },
+  "beruntun-1-badai": {
+   "file": "beruntun-1-badai.mp3",
+   "script": "[shouting] Badai mengamuk! Tidak ada yang selamat!",
+   "duration": 3.04
+  },
+  "beruntun-1-naga": {
+   "file": "beruntun-1-naga.mp3",
+   "script": "[shouting] Naga mengamuk! Tidak ada yang selamat!",
+   "duration": 3.35
+  },
+  "beruntun-1-topan": {
+   "file": "beruntun-1-topan.mp3",
+   "script": "[shouting] Topan mengamuk! Tidak ada yang selamat!",
+   "duration": 3.04
+  },
+  "beruntun-1-guntur": {
+   "file": "beruntun-1-guntur.mp3",
+   "script": "[shouting] Guntur mengamuk! Tidak ada yang selamat!",
+   "duration": 3.27
+  },
+  "beruntun-2": {
+   "file": "beruntun-2.mp3",
+   "script": "[excited] Ampun! Siapa yang berani melawan dia?",
+   "duration": 2.72
+  },
+  "tackle-1-garda": {
+   "file": "tackle-1-garda.mp3",
+   "script": "[excited] Direbut Garda! Bersih!",
+   "duration": 2.62
+  },
+  "tackle-1-bima": {
+   "file": "tackle-1-bima.mp3",
+   "script": "[excited] Direbut Bima! Bersih!",
+   "duration": 2.62
+  },
+  "tackle-1-raka": {
+   "file": "tackle-1-raka.mp3",
+   "script": "[excited] Direbut Raka! Bersih!",
+   "duration": 2.54
+  },
+  "tackle-1-sena": {
+   "file": "tackle-1-sena.mp3",
+   "script": "[excited] Direbut Sena! Bersih!",
+   "duration": 2.62
+  },
+  "tackle-1-jati": {
+   "file": "tackle-1-jati.mp3",
+   "script": "[excited] Direbut Jati! Bersih!",
+   "duration": 2.62
+  },
+  "tackle-1-karang": {
+   "file": "tackle-1-karang.mp3",
+   "script": "[excited] Direbut Karang! Bersih!",
+   "duration": 2.8
+  },
+  "tackle-1-badai": {
+   "file": "tackle-1-badai.mp3",
+   "script": "[excited] Direbut Badai! Bersih!",
+   "duration": 2.54
+  },
+  "tackle-1-naga": {
+   "file": "tackle-1-naga.mp3",
+   "script": "[excited] Direbut Naga! Bersih!",
+   "duration": 2.54
+  },
+  "tackle-1-topan": {
+   "file": "tackle-1-topan.mp3",
+   "script": "[excited] Direbut Topan! Bersih!",
+   "duration": 2.72
+  },
+  "tackle-1-guntur": {
+   "file": "tackle-1-guntur.mp3",
+   "script": "[excited] Direbut Guntur! Bersih!",
+   "duration": 2.72
+  },
+  "tackle-2": {
+   "file": "tackle-2.mp3",
+   "script": "[excited] Eits, dicolong bolanya!",
+   "duration": 2.38
+  },
+  "tahanPetir-1": {
+   "file": "tahanPetir-1.mp3",
+   "script": "[shouting] DITAHAN! Petirnya ditahan! Gila, gila!",
+   "duration": 4.39
+  },
+  "serangan-1-garda": {
+   "file": "serangan-1-garda.mp3",
+   "script": "[tense] Garda... Garda maju... bahaya ini, Bung!",
+   "duration": 3.74
+  },
+  "serangan-1-bima": {
+   "file": "serangan-1-bima.mp3",
+   "script": "[tense] Bima... Bima maju... bahaya ini, Bung!",
+   "duration": 4
+  },
+  "serangan-1-raka": {
+   "file": "serangan-1-raka.mp3",
+   "script": "[tense] Raka... Raka maju... bahaya ini, Bung!",
+   "duration": 3.82
+  },
+  "serangan-1-sena": {
+   "file": "serangan-1-sena.mp3",
+   "script": "[tense] Sena... Sena maju... bahaya ini, Bung!",
+   "duration": 3.74
+  },
+  "serangan-1-jati": {
+   "file": "serangan-1-jati.mp3",
+   "script": "[tense] Jati... Jati maju... bahaya ini, Bung!",
+   "duration": 3.9
+  },
+  "serangan-1-karang": {
+   "file": "serangan-1-karang.mp3",
+   "script": "[tense] Karang... Karang maju... bahaya ini, Bung!",
+   "duration": 3.51
+  },
+  "serangan-1-badai": {
+   "file": "serangan-1-badai.mp3",
+   "script": "[tense] Badai... Badai maju... bahaya ini, Bung!",
+   "duration": 4.16
+  },
+  "serangan-1-naga": {
+   "file": "serangan-1-naga.mp3",
+   "script": "[tense] Naga... Naga maju... bahaya ini, Bung!",
+   "duration": 3.66
+  },
+  "serangan-1-topan": {
+   "file": "serangan-1-topan.mp3",
+   "script": "[tense] Topan... Topan maju... bahaya ini, Bung!",
+   "duration": 3.74
+  },
+  "serangan-1-guntur": {
+   "file": "serangan-1-guntur.mp3",
+   "script": "[tense] Guntur... Guntur maju... bahaya ini, Bung!",
+   "duration": 3.9
+  },
+  "serangan-2": {
+   "file": "serangan-2.mp3",
+   "script": "[tense] Sudah dekat gawang... awas... awas...",
+   "duration": 3.51
+  },
+  "santai-1-garda": {
+   "file": "santai-1-garda.mp3",
+   "script": "[casual] Bola di kaki Garda.",
+   "duration": 1.76
+  },
+  "santai-1-raka": {
+   "file": "santai-1-raka.mp3",
+   "script": "[casual] Bola di kaki Raka.",
+   "duration": 1.68
+  },
+  "santai-1-sena": {
+   "file": "santai-1-sena.mp3",
+   "script": "[casual] Bola di kaki Sena.",
+   "duration": 1.6
+  },
+  "santai-1-jati": {
+   "file": "santai-1-jati.mp3",
+   "script": "[casual] Bola di kaki Jati.",
+   "duration": 1.76
+  },
+  "santai-1-karang": {
+   "file": "santai-1-karang.mp3",
+   "script": "[casual] Bola di kaki Karang.",
+   "duration": 1.68
+  },
+  "santai-1-badai": {
+   "file": "santai-1-badai.mp3",
+   "script": "[casual] Bola di kaki Badai.",
+   "duration": 1.68
+  },
+  "santai-1-naga": {
+   "file": "santai-1-naga.mp3",
+   "script": "[casual] Bola di kaki Naga.",
+   "duration": 1.68
+  },
+  "santai-1-topan": {
+   "file": "santai-1-topan.mp3",
+   "script": "[casual] Bola di kaki Topan.",
+   "duration": 1.76
+  },
+  "santai-1-guntur": {
+   "file": "santai-1-guntur.mp3",
+   "script": "[casual] Bola di kaki Guntur.",
+   "duration": 1.83
+  },
+  "santai-2-tim-a": {
+   "file": "santai-2-tim-a.mp3",
+   "script": "[casual] Tim A pelan-pelan membangun serangan.",
+   "duration": 2.54
+  },
+  "santai-2-tim-b": {
+   "file": "santai-2-tim-b.mp3",
+   "script": "[casual] Tim B pelan-pelan membangun serangan.",
+   "duration": 2.54
+  },
+  "santai-3": {
+   "file": "santai-3.mp3",
+   "script": "[casual] Sabar, sabar... cari celah dulu.",
+   "duration": 3.35
+  },
+  "santai-4": {
+   "file": "santai-4.mp3",
+   "script": "[excited] Penonton mulai berdiri, Bung!",
+   "duration": 2.07
+  },
+  "santai-5": {
+   "file": "santai-5.mp3",
+   "script": "[casual] Masih saling intip, belum ada yang mau mengalah.",
+   "duration": 3.27
+  },
+  "semenit-1": {
+   "file": "semenit-1.mp3",
+   "script": "[tense] Satu menit lagi, Bung! Satu menit!",
+   "duration": 2.8
+  },
+  "sepuluh-1": {
+   "file": "sepuluh-1.mp3",
+   "script": "[shouting] Sepuluh detik terakhir! Ayo, AYO!",
+   "duration": 3.43
+  },
+  "sepuluh-2": {
+   "file": "sepuluh-2.mp3",
+   "script": "[tense] Waktunya mau habis, Bung! Cepat, cepat!",
+   "duration": 2.96
+  },
+  "menang-1-tim-a": {
+   "file": "menang-1-tim-a.mp3",
+   "script": "[shouting] Selesai! Tim A MENANG! Luar biasa, Bung!",
+   "duration": 4.08
+  },
+  "menang-1-tim-b": {
+   "file": "menang-1-tim-b.mp3",
+   "script": "[shouting] Selesai! Tim B MENANG! Luar biasa, Bung!",
+   "duration": 4.16
+  },
+  "menang-2-tim-a": {
+   "file": "menang-2-tim-a.mp3",
+   "script": "[excited] Peluit panjang! Kemenangan manis buat Tim A!",
+   "duration": 3.9
+  },
+  "menang-2-tim-b": {
+   "file": "menang-2-tim-b.mp3",
+   "script": "[excited] Peluit panjang! Kemenangan manis buat Tim B!",
+   "duration": 3.9
+  },
+  "seri-1": {
+   "file": "seri-1.mp3",
+   "script": "[excited] Selesai! Sama kuat, Bung! Adil lah ini!",
+   "duration": 3.74
+  },
+  "gol-1-akbar": {
+   "file": "gol-1-akbar.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Akbar! Akbar!",
+   "duration": 4.79
+  },
+  "gol-2-akbar": {
+   "file": "gol-2-akbar.mp3",
+   "script": "[shouting] Akbar... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.86
+  },
+  "petir-1-akbar": {
+   "file": "petir-1-akbar.mp3",
+   "script": "[shouting] Tendangan petir, Akbar! AWAS!",
+   "duration": 2.8
+  },
+  "tumbang-1-akbar": {
+   "file": "tumbang-1-akbar.mp3",
+   "script": "[excited] Akbar mati daya! Habis baterainya!",
+   "duration": 3.35
+  },
+  "beruntun-1-akbar": {
+   "file": "beruntun-1-akbar.mp3",
+   "script": "[shouting] Akbar mengamuk! Tidak ada yang selamat!",
+   "duration": 3.11
+  },
+  "tackle-1-akbar": {
+   "file": "tackle-1-akbar.mp3",
+   "script": "[excited] Direbut Akbar! Bersih!",
+   "duration": 2.62
+  },
+  "serangan-1-akbar": {
+   "file": "serangan-1-akbar.mp3",
+   "script": "[tense] Akbar... Akbar maju... bahaya ini, Bung!",
+   "duration": 3.74
+  },
+  "santai-1-akbar": {
+   "file": "santai-1-akbar.mp3",
+   "script": "[casual] Bola di kaki Akbar.",
+   "duration": 1.76
+  },
+  "gol-1-revaldo": {
+   "file": "gol-1-revaldo.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Revaldo! Revaldo!",
+   "duration": 5.1
+  },
+  "gol-2-revaldo": {
+   "file": "gol-2-revaldo.mp3",
+   "script": "[shouting] Revaldo... dan... GOOOOOL! Luar biasa!",
+   "duration": 5.02
+  },
+  "petir-1-revaldo": {
+   "file": "petir-1-revaldo.mp3",
+   "script": "[shouting] Tendangan petir, Revaldo! AWAS!",
+   "duration": 2.8
+  },
+  "tumbang-1-revaldo": {
+   "file": "tumbang-1-revaldo.mp3",
+   "script": "[excited] Revaldo mati daya! Habis baterainya!",
+   "duration": 3.74
+  },
+  "beruntun-1-revaldo": {
+   "file": "beruntun-1-revaldo.mp3",
+   "script": "[shouting] Revaldo mengamuk! Tidak ada yang selamat!",
+   "duration": 3.43
+  },
+  "tackle-1-revaldo": {
+   "file": "tackle-1-revaldo.mp3",
+   "script": "[excited] Direbut Revaldo! Bersih!",
+   "duration": 2.72
+  },
+  "serangan-1-revaldo": {
+   "file": "serangan-1-revaldo.mp3",
+   "script": "[tense] Revaldo... Revaldo maju... bahaya ini, Bung!",
+   "duration": 4.16
+  },
+  "santai-1-revaldo": {
+   "file": "santai-1-revaldo.mp3",
+   "script": "[casual] Bola di kaki Revaldo.",
+   "duration": 2.07
+  },
+  "gol-1-eko": {
+   "file": "gol-1-eko.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Eko! Eko!",
+   "duration": 4.79
+  },
+  "gol-2-eko": {
+   "file": "gol-2-eko.mp3",
+   "script": "[shouting] Eko... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.86
+  },
+  "petir-1-eko": {
+   "file": "petir-1-eko.mp3",
+   "script": "[shouting] Tendangan petir, Eko! AWAS!",
+   "duration": 2.72
+  },
+  "tumbang-1-eko": {
+   "file": "tumbang-1-eko.mp3",
+   "script": "[excited] Eko mati daya! Habis baterainya!",
+   "duration": 3.27
+  },
+  "beruntun-1-eko": {
+   "file": "beruntun-1-eko.mp3",
+   "script": "[shouting] Eko mengamuk! Tidak ada yang selamat!",
+   "duration": 3.04
+  },
+  "tackle-1-eko": {
+   "file": "tackle-1-eko.mp3",
+   "script": "[excited] Direbut Eko! Bersih!",
+   "duration": 2.46
+  },
+  "serangan-1-eko": {
+   "file": "serangan-1-eko.mp3",
+   "script": "[tense] Eko... Eko maju... bahaya ini, Bung!",
+   "duration": 3.58
+  },
+  "santai-1-eko": {
+   "file": "santai-1-eko.mp3",
+   "script": "[casual] Bola di kaki Eko.",
+   "duration": 1.76
+  },
+  "gol-1-agung": {
+   "file": "gol-1-agung.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Agung! Agung!",
+   "duration": 4.86
+  },
+  "gol-2-agung": {
+   "file": "gol-2-agung.mp3",
+   "script": "[shouting] Agung... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.71
+  },
+  "petir-1-agung": {
+   "file": "petir-1-agung.mp3",
+   "script": "[shouting] Tendangan petir, Agung! AWAS!",
+   "duration": 2.72
+  },
+  "tumbang-1-agung": {
+   "file": "tumbang-1-agung.mp3",
+   "script": "[excited] Agung mati daya! Habis baterainya!",
+   "duration": 3.04
+  },
+  "beruntun-1-agung": {
+   "file": "beruntun-1-agung.mp3",
+   "script": "[shouting] Agung mengamuk! Tidak ada yang selamat!",
+   "duration": 2.96
+  },
+  "tackle-1-agung": {
+   "file": "tackle-1-agung.mp3",
+   "script": "[excited] Direbut Agung! Bersih!",
+   "duration": 2.72
+  },
+  "serangan-1-agung": {
+   "file": "serangan-1-agung.mp3",
+   "script": "[tense] Agung... Agung maju... bahaya ini, Bung!",
+   "duration": 3.66
+  },
+  "santai-1-agung": {
+   "file": "santai-1-agung.mp3",
+   "script": "[casual] Bola di kaki Agung.",
+   "duration": 1.76
+  },
+  "gol-1-aldi": {
+   "file": "gol-1-aldi.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Aldi! Aldi!",
+   "duration": 4.63
+  },
+  "gol-2-aldi": {
+   "file": "gol-2-aldi.mp3",
+   "script": "[shouting] Aldi... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.47
+  },
+  "petir-1-aldi": {
+   "file": "petir-1-aldi.mp3",
+   "script": "[shouting] Tendangan petir, Aldi! AWAS!",
+   "duration": 2.8
+  },
+  "tumbang-1-aldi": {
+   "file": "tumbang-1-aldi.mp3",
+   "script": "[excited] Aldi mati daya! Habis baterainya!",
+   "duration": 3.43
+  },
+  "beruntun-1-aldi": {
+   "file": "beruntun-1-aldi.mp3",
+   "script": "[shouting] Aldi mengamuk! Tidak ada yang selamat!",
+   "duration": 3.11
+  },
+  "tackle-1-aldi": {
+   "file": "tackle-1-aldi.mp3",
+   "script": "[excited] Direbut Aldi! Bersih!",
+   "duration": 2.62
+  },
+  "serangan-1-aldi": {
+   "file": "serangan-1-aldi.mp3",
+   "script": "[tense] Aldi... Aldi maju... bahaya ini, Bung!",
+   "duration": 3.82
+  },
+  "santai-1-aldi": {
+   "file": "santai-1-aldi.mp3",
+   "script": "[casual] Bola di kaki Aldi.",
+   "duration": 1.83
+  },
+  "gol-1-alan": {
+   "file": "gol-1-alan.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Alan! Alan!",
+   "duration": 4.63
+  },
+  "gol-2-alan": {
+   "file": "gol-2-alan.mp3",
+   "script": "[shouting] Alan... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.63
+  },
+  "petir-1-alan": {
+   "file": "petir-1-alan.mp3",
+   "script": "[shouting] Tendangan petir, Alan! AWAS!",
+   "duration": 2.54
+  },
+  "tumbang-1-alan": {
+   "file": "tumbang-1-alan.mp3",
+   "script": "[excited] Alan mati daya! Habis baterainya!",
+   "duration": 3.43
+  },
+  "beruntun-1-alan": {
+   "file": "beruntun-1-alan.mp3",
+   "script": "[shouting] Alan mengamuk! Tidak ada yang selamat!",
+   "duration": 2.96
+  },
+  "tackle-1-alan": {
+   "file": "tackle-1-alan.mp3",
+   "script": "[excited] Direbut Alan! Bersih!",
+   "duration": 2.62
+  },
+  "serangan-1-alan": {
+   "file": "serangan-1-alan.mp3",
+   "script": "[tense] Alan... Alan maju... bahaya ini, Bung!",
+   "duration": 3.66
+  },
+  "santai-1-alan": {
+   "file": "santai-1-alan.mp3",
+   "script": "[casual] Bola di kaki Alan.",
+   "duration": 1.76
+  },
+  "gol-1-hikmal": {
+   "file": "gol-1-hikmal.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Hikmal! Hikmal!",
+   "duration": 4.79
+  },
+  "gol-2-hikmal": {
+   "file": "gol-2-hikmal.mp3",
+   "script": "[shouting] Hikmal... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.86
+  },
+  "petir-1-hikmal": {
+   "file": "petir-1-hikmal.mp3",
+   "script": "[shouting] Tendangan petir, Hikmal! AWAS!",
+   "duration": 2.62
+  },
+  "tumbang-1-hikmal": {
+   "file": "tumbang-1-hikmal.mp3",
+   "script": "[excited] Hikmal mati daya! Habis baterainya!",
+   "duration": 3.35
+  },
+  "beruntun-1-hikmal": {
+   "file": "beruntun-1-hikmal.mp3",
+   "script": "[shouting] Hikmal mengamuk! Tidak ada yang selamat!",
+   "duration": 3.19
+  },
+  "tackle-1-hikmal": {
+   "file": "tackle-1-hikmal.mp3",
+   "script": "[excited] Direbut Hikmal! Bersih!",
+   "duration": 2.72
+  },
+  "serangan-1-hikmal": {
+   "file": "serangan-1-hikmal.mp3",
+   "script": "[tense] Hikmal... Hikmal maju... bahaya ini, Bung!",
+   "duration": 3.82
+  },
+  "santai-1-hikmal": {
+   "file": "santai-1-hikmal.mp3",
+   "script": "[casual] Bola di kaki Hikmal.",
+   "duration": 1.76
+  },
+  "gol-1-yesaya": {
+   "file": "gol-1-yesaya.mp3",
+   "script": "[shouting] GOOOOOL! GOL, GOL, GOL! Yesaya! Yesaya!",
+   "duration": 5.02
+  },
+  "gol-2-yesaya": {
+   "file": "gol-2-yesaya.mp3",
+   "script": "[shouting] Yesaya... dan... GOOOOOL! Luar biasa!",
+   "duration": 4.86
+  },
+  "petir-1-yesaya": {
+   "file": "petir-1-yesaya.mp3",
+   "script": "[shouting] Tendangan petir, Yesaya! AWAS!",
+   "duration": 2.96
+  },
+  "tumbang-1-yesaya": {
+   "file": "tumbang-1-yesaya.mp3",
+   "script": "[excited] Yesaya mati daya! Habis baterainya!",
+   "duration": 3.66
+  },
+  "beruntun-1-yesaya": {
+   "file": "beruntun-1-yesaya.mp3",
+   "script": "[shouting] Yesaya mengamuk! Tidak ada yang selamat!",
+   "duration": 3.51
+  },
+  "tackle-1-yesaya": {
+   "file": "tackle-1-yesaya.mp3",
+   "script": "[excited] Direbut Yesaya! Bersih!",
+   "duration": 2.8
+  },
+  "serangan-1-yesaya": {
+   "file": "serangan-1-yesaya.mp3",
+   "script": "[tense] Yesaya... Yesaya maju... bahaya ini, Bung!",
+   "duration": 3.82
+  },
+  "santai-1-yesaya": {
+   "file": "santai-1-yesaya.mp3",
+   "script": "[casual] Bola di kaki Yesaya.",
+   "duration": 1.91
+  }
+ }
+}
